@@ -10,6 +10,7 @@ import sys
 
 CREW_SHA256 = "13f2318ccc54f35b590a2d76b3a80244fe24d70f0699c67c05858e8b8983c5cb"
 ROUTE_SHA256 = "f8fcbca73d23bf1066edb88c088f89cd24cf22e7c78a4a412166254a4764d8a5"
+MAIL11_SHA256 = "f4e1b8440582d494fa098d4726d9ad7995d24b7f48f8dc6336364b0c8cf51d29"
 N01_BODY_SHA256 = "f48cdca6ba3141517ddc2022428fe00b551a2527573927520e7d8ec16cc39f5a"
 
 WORD_RE = re.compile(r"[A-Za-z0-9]+")
@@ -69,11 +70,14 @@ def main() -> None:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("resources")
     crew_raw = (root / "evidence" / "crew" / "noticeboard-and-desk-notes.txt").read_bytes()
     route_raw = (root / "evidence" / "recovery-routing.json").read_bytes()
+    mail11_raw = (root / "evidence" / "mail" / "11.eml").read_bytes()
     assert hashlib.sha256(crew_raw).hexdigest() == CREW_SHA256
     assert hashlib.sha256(route_raw).hexdigest() == ROUTE_SHA256
+    assert hashlib.sha256(mail11_raw).hexdigest() == MAIL11_SHA256
 
     notes, labels = load_notes(crew_raw.decode("utf-8"))
     route = json.loads(route_raw)
+    mail11_words = words(mail11_raw.decode("utf-8"))
 
     # 1-2: independently calibrated literal First/Second draft ordinals.
     assert labels[2].lower().startswith("first draft")
@@ -88,9 +92,46 @@ def main() -> None:
     segment_345 = channels([notes[n][-1] for n in first_edge_ids])
     assert segment_345 == [3, 4, 5]
 
+    # Exact N23 terminal/edge controls from the final-margin study.
+    def path_with_terminal(terminal: str) -> list[int]:
+        landmarks = ["wording", "margin", "envelope", "words", terminal]
+        positions = []
+        for token in landmarks:
+            hits = [i + 1 for i, word in enumerate(notes[23]) if word == token]
+            assert len(hits) == 1
+            positions.append(hits[0])
+        return [b - a - 1 for a, b in zip(positions, positions[1:])]
+
+    second_stage_controls: dict[str, list[int]] = {}
+    for terminal in ("finally", "it"):
+        ids = path_with_terminal(terminal)
+        for edge_name, edge in (("first", 0), ("last", -1)):
+            first_stage = channels([notes[n][edge] for n in ids])
+            if all(1 <= n <= 24 for n in first_stage):
+                second_stage_controls[f"{terminal}:{edge_name}"] = channels(
+                    [notes[n][edge] for n in first_stage]
+                )
+            else:
+                second_stage_controls[f"{terminal}:{edge_name}"] = []
+    assert second_stage_controls == {
+        "finally:first": [4, 1, 3],
+        "finally:last": [3, 4, 5],
+        "it:first": [5, 0, 2],
+        "it:last": [7, 6, 0],
+    }
+
     # 6-7: already calibrated literal N01 TEA -> SEA LOW BIT edge.
     segment_67 = [low_bit("TEA"), low_bit("SEA")]
+    reverse_67 = [low_bit("SEA"), low_bit("TEA")]
     assert segment_67 == [6, 7]
+    assert reverse_67 == [7, 6]
+    matched_middle = [
+        (branch, direction)
+        for branch, vals in second_stage_controls.items()
+        for direction, pair in (("tea_to_sea", segment_67), ("sea_to_tea", reverse_67))
+        if vals + pair == [3, 4, 5, 6, 7]
+    ]
+    assert matched_middle == [("finally:last", "tea_to_sea")]
 
     # 8-9: STOW A1Z26 note set -> count parity 8 -> LOW IF EVEN 9.
     stow_ids = [ord(c) - ord("A") + 1 for c in "STOW"]
@@ -106,6 +147,13 @@ def main() -> None:
     assert rule_words[late_index:late_index + 2] == ["late", "watch"]
     segment_1011 = [low_bit("LATE"), low_bit("WATCH")]
     assert segment_1011 == [10, 11]
+    long_index = next(
+        i for i in range(len(mail11_words) - 1)
+        if mail11_words[i:i + 2] == ["long", "watch"]
+    )
+    assert mail11_words[long_index:long_index + 2] == ["long", "watch"]
+    mail11_segment_1011 = [low_bit("LONG"), low_bit("WATCH")]
+    assert mail11_segment_1011 == [10, 11]
 
     schedule = segment_12 + segment_345 + segment_67 + segment_89 + segment_1011
     assert schedule == list(range(1, 12))
@@ -125,6 +173,11 @@ def main() -> None:
             "route_late_watch_lowbit": segment_1011,
         },
         "ordinal_schedule": schedule,
+        "matched_middle_control_hits": matched_middle,
+        "independent_10_11_sources": {
+            "route_late_watch": segment_1011,
+            "mail11_long_watch": mail11_segment_1011,
+        },
         "reconstructs_complete_n01_body": True,
         "n01_body_sha256": emitted_sha,
         "acceptance_or_nonce_read": False,
