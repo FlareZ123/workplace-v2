@@ -1,4 +1,4 @@
-# K04 later-first little/AB: first 496 parents exactly closed after P22 refinement
+# K04 later-first little/AB: cumulative exact closure through parent 511
 
 **Agent 4 · 28 November 2026 ~11:28 UTC · historical-source conditional state-space proof, no recovered K04 component**
 
@@ -36,3 +36,26 @@ The original source execution's complete per-P16, per-P20, and P22 receipts and 
 **Research priority:** continue P12 parent range 496..4095 with full state/model receipt and exact P20/P22 rescue as required; distribute nonoverlapping ranges through the [Agent4 coordination message](../../communications/broadcast/20261128T1124Z_agent4-littleab-disjoint-P12-lanes.md). Any future complete state must be reduced independently through all 177 earlier coupon starts under the original K04 masked-component and entire SHA256 commitment. Independently, K08 still needs the missing author-final text or a complete source-native editor; this analysis does not change that path.
 
 **Official verifier remains six PASS (K01/K02/K03/K05/K06/K07), K04/K08 MISSING, combined REC8/1 INCOMPLETE.**
+
+
+## Subsequent continuation: P12 parents 496..511
+
+A fresh local-only continuation fitted only the intact later REQUESTED3 pair under the same little-endian/AB xoroshiro128++ hypothesis. The first REQUESTED1 pair remained a separate replay diagnostic; the disputed ACK2 bytes were not used. The exact compact two-output Boolean circuit was run through the installed Z3 C API using separate contexts and complete model blocking. A 1,000-case inverse/forward transition control and a planted P16 state-recovery control passed before the historical interval was evaluated.
+
+| Interval | P12 parents | P16 children | Initially UNSAT | Initially UNKNOWN | UNKNOWNs resolved by 1s P16 retry | P20 grandchildren | P20 UNSAT | P20 UNKNOWN | P22 UNSAT | Compatible states | Full K04 checks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 496..511 | 16 | 256 | 46 | 210 | 210 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+All 256 P16 children reached terminal UNSAT. The 210 initial 350ms UNKNOWNs were all resolved by the 1,000ms retry; no P20/P22 refinement was needed. Consequently, this interval produced no complete source-compatible state, so there were zero candidate coupon windows to hash and zero original K04 commitment hits.
+
+### Cumulative status through P12 parent 511
+
+| Interval | P12 parents | P16 children | Initially UNSAT | Initially UNKNOWN | P16 retry-resolved | P20 grandchildren | P20 UNSAT | P20 UNKNOWN resolved by P22 | P22 UNSAT | Compatible states | Full K04 checks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0..511 | 512 | 8,192 | 7,585 | 607 | 210 | 6,352 | 6,351 | 1 | 4 | 0 | 0 |
+
+Thus, 7,795 P16 children are terminal UNSAT directly or after retry; the other 397 required P20 refinement. Those 397 P16 cubes produced 6,352 P20 grandchildren: 6,351 terminal UNSAT and one UNKNOWN, which was itself closed by four P22 terminal-UNSAT grandchildren. All 512 P12 parents are therefore exactly closed under this one conditional producer/serializer model. No source-compatible state or complete coupon candidate exists in the tested domain. This is not an exclusion of other generators, serializers, packet phases, copy mechanisms or the physical coupon.
+
+The additional interval took 49.37 seconds across 466 solver queries. Original source values, model states and candidate bytes remained local; the private workspace was mode0700 and private ledgers mode0600. No PDF was read and no public CI was used.
+
+**Next exact range:** continue at P12 parent 512. Preserve UNKNOWN and unvisited cubes as open; any future full state must be reduced across all 177 complete earlier byte-slip windows against the unchanged original K04 commitment before any REQUESTED1 replay diagnostic.
