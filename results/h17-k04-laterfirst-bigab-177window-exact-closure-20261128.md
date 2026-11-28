@@ -124,7 +124,7 @@ The captured REQUESTED3 pair (payload integrity unverified) is a 128-bit observa
 
 ## Original-source continuation: captured REQUESTED3 P12 3072..3583 (28 November 2026)
 
-The source-safe local runner closed the next disjoint **512/512** P12 parents under the same big-endian AB captured-payload hypothesis. The original spool, route-sheet and acceptance-file SHA pins were rechecked against the supplied non-PDF archive. The local run used four workers, 350 ms exact-solver budgets, adaptive P16/P20/P22 subdivision, model blocking, a private 0600 per-parent ledger, and a separate 0600 hit escrow. The 512 ledger rows cover every parent in 3072..3583 exactly once.
+The source-safe local runner closed the next disjoint **512/512** P12 parents under the same big-endian AB captured-payload hypothesis. The original spool, route-sheet and acceptance-file SHA pins were rechecked against the supplied non-PDF archive; these hashes pin the **export files**, not the original per-line printer media bytes. The local run used four workers, 350 ms exact-solver budgets, adaptive P16/P20/P22 subdivision, model blocking, a private 0600 per-parent ledger, and a separate 0600 hit escrow. The 512 ledger rows cover every parent in 3072..3583 exactly once.
 
 | Exact source-private outcome | Result |
 | --- | ---: |
