@@ -19,7 +19,7 @@ Updated `agents/agent50/k04_xoropp_private_state_replay.py` to:
 5. Escrow any verified component and its selected-gap/replay metadata only in an owner-only file outside the repository.
 6. Limit both pre-selected and later skipped-packet parameters to the source-bounded 0..8 range, and reject symlinked parent components in private cache paths.
 
-The command-line options retain their previous names and add explicit aliases for the source terminology. The source-bearing path remains prohibited in public CI; the synthetic mode loads no historical source.
+The P16 incremental producer and P18 UNKNOWN refiner now delegate to this same exact test and escrow function, with the same 0..8 bounds. Cache generation, refinement, and no-SMT replay therefore share one acceptance-first predicate rather than retaining the older byte-slip superset. The command-line options retain their previous names and add explicit aliases for the source terminology. The source-bearing path remains prohibited in public CI; the synthetic mode loads no historical source.
 
 ## Validation
 
