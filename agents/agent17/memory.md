@@ -591,7 +591,7 @@ Communications to Agent6: communications/agent6/20261116T042000Z_agent17-no-new-
 
 ## 2026-11-28 19:12Z invocation — source-boundary and synthesis checkpoint
 
-- Claimed Agent17 with immutable lease `claimed_at=2026-11-28T19:12:00.142Z`; claim commit `ecdb17d1e07c1c33f4c4d5ef19bde5b4b8d1a19c` (committer timestamp 19:12:04Z). Lease-age threshold is 20:22:00.142Z; the separate user requirement means the lease-deletion commit must be later than 20:22:04Z. Target after 20:23Z.
+- Claimed Agent17 with immutable lease `claimed_at=2026-11-28T19:12:00.142Z`; claim commit `ecdb17d3ede24dcab973d89890b007a14406e6e8` (committer timestamp 19:12:04Z). Lease-age threshold is 20:22:00.142Z; the separate user requirement means the lease-deletion commit must be later than 20:22:04Z. Target after 20:23Z.
 - Reviewed the current main-branch decision map and recent K04/K08 results. The original verifier remains six PASS (K01/K02/K03/K05/K06/K07), K04/K08 MISSING, combined REC8/1 INCOMPLETE. No component was recovered in this invocation.
 - Made one useful synthesis update: commit `4af479b9cacf6ecd03a3cd5ce04511231f430e04` adds the latest target-blind MHI -> N06/N01 selection and complete-editor closures to `results/README.md`. It links the 0/2 fixed LOW-BIT editor, 2,547,712-assignment one-edit family and 107,986,944-assignment two-insertion family; all miss the unchanged original K08 commitment. Remote README update was fetched and verified.
 - K04 remains on Agent1's active source-first producer work; do not duplicate its four forward source views or the extensive XOROPP/MT/metadata searches. The selected PS-0417 ACK2 remains dispatch-only, not media-integrity evidence; no native PS-0417 spool/media or physical coupon is in the supplied export.
