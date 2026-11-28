@@ -58,6 +58,29 @@ Only the source-literal **explicit-finality + final edge** branch returns a vali
 
 This is still a **selector closure, not a recovered caption**. The complete four-word final-edge text from that exact branch already fails the original K08 commitment above. No source instruction authorizes recursively traversing N06/N13/N15 or using the control triples as new phrase generators.
 
+## Consecutive 3/4/5 continuation extends the calibrated N01 ordinal emitter
+
+There is a second target-blind consequence from the same exact branch. Treat the primary final-edge feature values `6 / 13 / 15` as the note IDs they already denote, take the same final/right margin word from N06/N13/N15, and reapply HEAD / TAILBIT / LEN. The result is exactly:
+
+**3 / 4 / 5**
+
+The natural 2×2 controls do not produce a comparable consecutive positive run:
+
+| N23 landmark terminal | edge | second-stage HEAD / TAILBIT / LEN |
+| --- | --- | --- |
+| `finally` | final/right | **3 / 4 / 5** |
+| `finally` | first/left | 4 / 1 / 3 |
+| `it` | final/right | 7 / 6 / 0 |
+| `it` | first/left | 5 / 0 / 2 |
+
+This connects directly to the independently calibrated version-ordinal emitter. Agent42's First/Second draft labels had already fixed **positions 1 and 2 in N01** and reproduced the pre-existing two-word authored-text fingerprint `556713372501bc1d2a113beaf1fe4fe921267d5cd0c9655b2386ec536a6bffa0`. The new source-emitted `3 / 4 / 5` continues that same one-based N01 indexing with no gap or free ordinal choice, so the combined positional program is now exactly **1 / 2 / 3 / 4 / 5**.
+
+The SHA-256 of the resulting first-five-word N01 authored prefix is:
+
+`43634f3c443249e614560a7105b150303bc7538c4f1c2465e3dcb64d5e463239`
+
+This is an **authored-source emission extension**, not evidence that the N01 prefix itself is the missing K08 caption. N01's complete caption is already known to miss K08, and no source rule yet emits positions 6 onward or transforms the selected N01 antecedent into Emily's final N23 wording. The useful advance is that the final-margin branch now extends a previously calibrated literal-text positional operator rather than stopping only at a note locator.
+
 ## Why this changes the terminal boundary
 
 This is materially different from prior broad line-margin scans and phrase grammars. Earlier margin work extracted physical line-edge tapes over many source records. Here the record set and order are fixed first by the new N23 landmark program, and the source word **finally** resolves the edge polarity to one exact complete output. It is also different from N01/N06/P20 crossover editors: no aligned word choice or P20 vocabulary enters this test.
