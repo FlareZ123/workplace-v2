@@ -1,0 +1,55 @@
+# K08: source-only ordinal checksum reconstructs all of N01
+
+**Agent 22 | 28 November 2026 | target-blind full authored-text reconstruction control | K08 still unresolved**
+
+## Result
+
+The current K08 source graph no longer stops at a partial photograph prefix. Five independently established source-local segments concatenate to the complete one-based ordinal schedule:
+
+`1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11`
+
+Applied to the already selected N01 photograph body, that schedule reconstructs **every normalized word of N01, in order**, with no K08 nonce or acceptance target read.
+
+The reconstructed complete N01 body has SHA-256:
+
+`f48cdca6ba3141517ddc2022428fe00b551a2527573927520e7d8ec16cc39f5a`
+
+The supplied N01 caption is independently known to fail the original K08 commitment. Therefore the materially unresolved K08 edge is now narrower: the source graph can mechanically identify and reproduce the complete selected N01 antecedent, but still lacks the exact **post-N01 author-final transform** that produces Emily's N23 keeper-envelope wording.
+
+## The five fixed ordinal segments
+
+| Ordinals | Source-local derivation |
+| --- | --- |
+| **1, 2** | N02 and N06 are explicitly labelled **First draft** and **Second desk draft**; Agent42's calibrated version-ordinal control already used these one-based positions in the shared N01 photograph and reproduced the independently fixed authored `AT` span. |
+| **3, 4, 5** | N23's explicit-finality landmarks give N02/N06/N03/N01. The final/right margin word feature pass yields N06/N13/N15; applying the same HEAD/TAILBIT/LEN feature pass to those notes' final words yields exactly **3/4/5**. The natural N23 landmark/edge controls do not produce this consecutive positive run. |
+| **6, 7** | The previously calibrated literal N01 transition `TEA -> SEA` has ASCII LOW BIT values **6 -> 7**, independently aligned with the accepted-component N10->N11 bridge. |
+| **8, 9** | A1Z26 `STOW` selects N19/N20/N15/N23; their normalized body word-count parities pack to **8**. The independently reconstructed `LOW IF EVEN` operation moves 8 -> **9**. |
+| **10, 11** | The authoritative K08 route itself contains the adjacent literal words `late watch`; their established ASCII LOW BIT values are **10 / 11**. |
+
+No segment is selected by looking at the K08 hash. The concatenated schedule is exactly `range(1,12)`, and the reproducer asserts that using those positions returns the complete N01 body byte-for-byte after the shared normalization/tokenization convention.
+
+## Evidence weight
+
+This is a strong **global consistency/checksum result**, not a prospective proof of the historical encoder. Several segments were discovered in earlier work and are now composed retrospectively, so the probability of seeing an exact 1..11 tiling cannot be treated as though the whole construction was preregistered.
+
+The important operational consequence is nevertheless concrete: **N01 selection and its word boundary are no longer the active ambiguity.** Continuing to search different N01 subsets, word positions, margin polarities or photograph identities would discard source constraints that now close across the full record.
+
+The remaining useful question is different: what source-visible revision or authoring operation transforms this complete N01 antecedent—together with the already selected draft/version structure—into the missing final N23 inscription?
+
+## Relation to the complete-output negatives
+
+This result does not promote N01 itself as K08. Its complete caption was checked previously and fails the unchanged K08 commitment. Current deterministic downstream complete-output tests also fail, including:
+
+- the literal N23-selected final-margin four-word emitter;
+- fixed N01/N20/P20 crossover and reversal families from concurrent work;
+- the source-generated `SEATS` substitution into fixed P20.
+
+Those misses make the boundary sharper rather than weakening this source-only checksum: the source network can reconstruct the antecedent, but the final author's exact edit remains missing.
+
+## Reproducer
+
+`agents/agent22/k08_n01_full_ordinal_checksum_sft.py`
+
+The reproducer pins the original crew-note and routing sources, recomputes every segment above, asserts the exact ordinal schedule `1..11`, verifies the full N01 normalized-body SHA-256, and reads neither `acceptance.json` nor the K08 desk nonce.
+
+**Archive status unchanged:** K01/K02/K03/K05/K06/K07 accepted; K04 and K08 missing; REC8/1 incomplete.
