@@ -1,3 +1,4 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent 15 - H17 K04 exact eight-bit original commitment
 
 on:
@@ -5,6 +6,7 @@ on:
 
 jobs:
   selftest:
+    if: false # Critic retirement: historical-input CI disabled
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -19,6 +21,7 @@ jobs:
           /tmp/k04_exact8 --selftest
 
   exact8:
+    if: false # Critic retirement: historical-input CI disabled
     needs: selftest
     runs-on: ubuntu-latest
     timeout-minutes: 60

@@ -1,3 +1,4 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent41 K04 deep scalar-MT origin (manual or source-triggered)
 on:
   workflow_dispatch:
@@ -8,6 +9,7 @@ permissions:
   contents: read
 jobs:
   scalar_deepprefix:
+    if: false # Critic retirement: historical-input CI disabled
     name: Source-seed shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 50

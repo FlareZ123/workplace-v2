@@ -1,3 +1,4 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent38 manual K04 odd-nibble ACK copy displacement
 on:
   workflow_dispatch:
@@ -5,6 +6,7 @@ permissions:
   contents: read
 jobs:
   nibble:
+    if: false # Critic retirement: historical-input CI disabled
     name: odd-slip-${{ matrix.direction }}-shard-${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 40

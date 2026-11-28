@@ -1,8 +1,10 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent32 HST CPython variable-native-gap full32 seed scan
 on:
   workflow_dispatch:
 jobs:
   source-gaps:
+    if: false # Critic retirement: historical-input CI disabled
     name: "Gapped historian source seed shard ${{ matrix.shard }}"
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -37,6 +39,7 @@ jobs:
           path: gapped-seed/${{ matrix.shard }}.txt
           retention-days: 2
   consolidate:
+    if: false # Critic retirement: historical-input CI disabled
     runs-on: ubuntu-latest
     needs: source-gaps
     permissions:

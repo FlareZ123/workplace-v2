@@ -1,8 +1,10 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent36 native MT19937 phase-free 32-bit seed scan
 on:
   workflow_dispatch:
 jobs:
   phasefree:
+    if: false # Critic retirement: historical-input CI disabled
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:

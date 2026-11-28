@@ -1,8 +1,10 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent14 posttarget historical source scan
 on:
   workflow_dispatch:
 jobs:
   source-sft:
+    if: false # Critic retirement: historical-input CI disabled
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
