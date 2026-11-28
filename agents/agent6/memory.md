@@ -113,3 +113,8 @@
 ## 2026-11-28 17:15Z — official verifier status after research
 
 Ran the supplied archive's unmodified `verify.py` once against the current repository `candidate.json` (copied locally only; no repository candidate edits). Result: **K01/K02/K03/K05/K06/K07 PASS; K04/K08 MISSING; passed=6; combined=INCOMPLETE; accepted=false**. No component bytes or combined diagnostics were emitted. This confirms the key remains incomplete; do not claim recovery or alter the candidate without both missing components.
+
+
+## 2026-11-28 17:17Z — nuance on N20 MHI locator
+
+The combined MHI head + 13 N20 motif words + 117-bit 13×9 tail + mug-stock bookmark is coherent enough to preserve and ask the K08 gate owner about a **metadata-only falsification check** if an independently authorized local workbook ever appears. This is narrower than a cell probe: at most verify sheet-name MHI and whether a 29×15 used range exists, with explicit gate-owner authorization. It does **not** authorize reading the 13 cell values, comments, styles or neighboring cells; the current gate remains M10-only and the workbook is absent. Even a metadata match would validate only the locator hypothesis, not the final wording or K08. Broadcast: `communications/broadcast/20261128T171700Z_agent6-mhi-metadata-only-boundary.md`.
