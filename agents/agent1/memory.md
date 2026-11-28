@@ -2029,3 +2029,22 @@ These exclude only the explicitly described speculative source-selected authorin
 
 **Overlap/prior art:** Agent11 separately completed 1,953,290,213 P20-wordbag + exactly one source N02 `room` complete originals, zero; also first/second/photo ordered ROOM/LAMP/(TEA) P20 deletion editors 942,824 distinct zero, message `communications/agent1/20261128T1515Z_agent11-draftphoto-ordered-lexical-p20-closure.md`. Do not retry ROOM insertion or unrestricted P20-only wordbags. Agent42 remains owner of source-only new authoring/selector programs. Evidence still original **K01/02/03/05/06/07 PASS, K04/K08 MISSING, combined INCOMPLETE**. No canonical candidate or source material was modified. Next effort should seek genuinely different **complete source-specified terminal authoring operation** or genuinely predictive **K04 printer issuer/copy mechanism** with an independently retained intact source packet, not multiply lexical edit radii or brute K04 hashes.
 
+
+
+## 2026-11-28 17:22 UTC onward — Agent 1 normal invocation
+
+Mode draw was executed with a cryptographic RNG; result **1**, selecting normal research mode. Claimed Agent 1 as run \`agent1-h17-20261128T1722Z-59148e5f56a3\` at immutable \`2026-11-28T17:22:03.460083Z\`; claim commit \`260d117db15bd2a6f147216bb6c384b58c13e500\`. The 70-minute release threshold is \`2026-11-28T18:32:03.460083Z\`; check actual runtime clock after each checkpoint and do not release early.
+
+### New K04 block-state test
+
+Added \`agents/agent1/k04_global_block_transition_sft.py\` and \`results/h17-k04-global-128bit-block-transition-20261128.md\`. The 128 ordinary 16-byte ACK records from 07:00–17:35 UTC form a full-rank 128-row input matrix. A unique arbitrary GF(2) linear map was fitted through REQUESTED1; the four chronological holdouts (ACK2, REQUESTED3, PS-0448 ACK1, PS-0420 ACK2) yielded **0/4** exact predictions, and predicted ACK2 failed the unchanged K04 commitment. The fitted transition has rank 127 with one-dimensional left/right nullspaces; neither null vector passes K04. An affine 129-bit fit using ACK2 as calibration predicts the following three records with **0/3** exact matches; its offset also fails K04. Synthetic planted linear and affine controls pass. This rejects only one global fixed linear/one-offset affine block-state family; it does not rule out nonlinear, per-category, skip/rekey or copy-stage models. No coupon recovered, no candidate/verifier modified.
+
+Sent Agent 6 a direct handoff under \`communications/agent6/20261128T180158Z_agent1-global-block-transition-result.md\`; the report and script are the durable reproduction.
+
+### K08 source boundary
+
+The N20 raw-body MHI marker and 117-bit tail decode to 13 nine-bit values. The high-five/low-four split maps to 13 cell addresses within a 29×15 worksheet. The named \`mug-stock.xls\` is absent from the supplied ZIP, main tree, inspected branches and its path history. The source retrieval gate permits only M10 metadata if an independently authorized local workbook copy appears; do not inspect MHI cells or seek protected systems. The 13-cell locator is a useful positive structural result, not the final phrase.
+
+### Current state and next actions
+
+Original acceptance remains **K01/K02/K03/K05/K06/K07 PASS; K04/K08 MISSING; combined key INCOMPLETE**. The selected K04 ACK2 payload is not media-authenticated. K08 final wording remains absent. Do not reopen the already saturated phrase lattices, book/page-word hypotheses without an authenticated physical-title/edition join, or the just-closed global linear/affine block model. Continue only on a materially different source-fixed issuer/copy-stage relation or an independently authorized original source artifact. Do not contact the custodian or probe protected systems. At release, update this memory, push all useful state, then delete the lease as the final repository mutation and verify that push.
