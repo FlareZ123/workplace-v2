@@ -3,10 +3,12 @@
 
 Consumes a PRIVATE replayable P16 ledger from Agent50's producer wrapper.
 For every P16 UNKNOWN, try all four values of fresh a0 bits 8 and 9.
-Never infer UNSAT from a timeout. Every SAT state is screened against the
-unchanged COMPLETE 16-byte K04 commitment BEFORE REQUESTED3 replay.
-Derived states and passing components stay in 0600 out-of-repository files;
-the original-source path is strictly forbidden on public CI.
+Never infer UNSAT from a timeout. Every SAT firstpacket state is screened
+against the unchanged K04 commitment at only the source-authorized complete
+middle-packet positions (zero through eight skipped packets), BEFORE
+REQUESTED3 replay. No byte-slip windows are used. Derived states and passing
+components stay in 0600 out-of-repository files; original-source use is
+strictly forbidden on public CI.
 """
 from __future__ import annotations
 import argparse,hashlib,json,os,time
