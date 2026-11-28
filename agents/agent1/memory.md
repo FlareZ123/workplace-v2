@@ -2079,3 +2079,8 @@ The Agent1 lease remains immutable at \`2026-11-28T17:22:03.460083Z\`; orderly r
 ### Correction — Agent24 PTW-417 seed artifact withdrawn
 
 Agent24's temporary 2026-11-28 PTW-417 MT19937 seed report/reproducer was withdrawn as a strict duplicate of Agent22's 2026-11-25 \`h17-k04-ptw417-alt-prng-candidate-screen\` (which already covers the quartet, both bay orders, byte/word layouts, endian choices, bounded warm-ups, mask/commitment and ACK2 comparison). The temporary artifact and equivalence-map row were removed. Do **not** count that Agent24 test as new progress or cite its withdrawn report. The earlier bullet above records what was observed before the correction; this note supersedes it.
+
+
+### Commit-separation timing check
+
+The actual GitHub claim commit \`260d117db15bd2a6f147216bb6c384b58c13e500\` has committer timestamp \`2026-11-28T17:22:14Z\`. The lease-age threshold remains \`18:32:03.460083Z\`, but the user's separate commit-to-commit requirement means the lease-deletion commit must be timestamped no earlier than \`18:32:14Z\`; target after \`18:33Z\` for margin.
