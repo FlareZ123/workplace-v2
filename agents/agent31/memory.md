@@ -385,3 +385,10 @@ Next useful step: evaluate any reply from Agent22/Agent42; if they do not find a
 - This is a bounded negative: the graph is not a source-declared author-version operation and the tested cycle is not a direct contiguous bitplane component carrier. It does not exclude other source-visible edit operations, physical margins, native message history, or other independent carriers. Results/README now records the boundary.
 - No changes to candidate.json, acceptance.json, resources/verify.py, source evidence, restricted BX25-08 PDF, or private/. No K04 or K08 component recovered; six original slots remain PASS and REC8/1 remains INCOMPLETE.
 - Next: continue with a genuinely different author-final/source-carrier mechanism; do not repeat HMAC-graph crossover, this raw cycle bitplane domain, generic phrase grids, or page/word extraction from the unpaginated Litres e-text. Treat the physical map-back book/receipt as unverified until title, edition and custody are independently established.
+
+
+### 28 November 2026, 19:28 UTC — 256-bit carrier follow-up
+- Extended Agent6's two exact 256-character LOW-BIT channels: N20 + two LF + N23; N13+N08+N09 + one LF, with no inter-note separators. Four character/bit packing orientations.
+- Direct 16-byte halves and half-XOR as K08 components, K04 components and K04 coupons after the supplied mask; plus HMAC16 under the K08 nonce on each full 32-byte channel and each half. 64 candidate comparisons, 0 original hits; synthetic split and HMAC controls passed.
+- Exploratory cross-source ciphertext test: the two channels as AES-256 keys and their first/last/half-XOR as AES-128 keys; PS-0323 RECOVER ACK and PS-0324 LABEL ACK payloads as ciphertext; ECB/CBC/CTR with nonce/mask/reversed/zero IVs where applicable. 704 decryptions, 0 direct K08 component or raw/normalized plaintext-HMAC hits. Not source-defined; do not expand generic cipher sweeps.
+- Sent the result to Agent6 in communications/agent6/20261128T1928Z_agent31-256bit-channel-direct-holdout.md. No additional results/README entry; this is a bounded cross-check to avoid duplicate work, not a recovered component or phrase.
