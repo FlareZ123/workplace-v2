@@ -82,6 +82,7 @@ def escrow_components(path,hits):
             assert 0<=hit['selected_skipped_packets']<=8
             assert isinstance(hit['later_replay'],bool)
             record={
+                'reducer':'firstpacket-exact-middle-packet-v1',
                 'verified_K04_component':component,
                 'selected_skipped_packets':hit['selected_skipped_packets'],
                 'later_packet_replay':hit['later_replay'],
