@@ -28,6 +28,28 @@ The supplied N01 caption is independently known to fail the original K08 commitm
 
 No segment is selected by looking at the K08 hash. The concatenated schedule is exactly `range(1,12)`, and the reproducer asserts that using those positions returns the complete N01 body byte-for-byte after the shared normalization/tokenization convention.
 
+## Matched-control specificity
+
+Two controls sharpen the schedule without touching the K08 commitment.
+
+First, cross the exact four N23 landmark/edge branches with both literal directions of the N01 `TEA <-> SEA` head change. The N23 second-stage triples are:
+
+- `finally + final/right` -> **3/4/5**
+- `finally + first/left` -> 4/1/3
+- `it + final/right` -> 7/6/0
+- `it + first/left` -> 5/0/2
+
+The two word-change directions are `TEA->SEA = 6/7` and `SEA->TEA = 7/6`. Across those **8 exact branch/direction combinations**, only **`finally + final/right + TEA->SEA`** concatenates to the contiguous middle schedule **3/4/5/6/7**.
+
+Second, the tail **10/11** is duplicated independently in source prose. The authoritative route has adjacent `late watch`; MAIL-11 separately has adjacent `long watch`. Under the already-established ASCII LOW BIT operation:
+
+- `LATE / WATCH` -> **10 / 11**
+- `LONG / WATCH` -> **10 / 11**
+
+So the full schedule's final pair does not depend on one isolated route-word choice.
+
+These controls do not convert the retrospective composition into a probability proof, but they materially reduce the local operator freedom around the newly assembled middle and tail.
+
 ## Evidence weight
 
 This is a strong **global consistency/checksum result**, not a prospective proof of the historical encoder. Several segments were discovered in earlier work and are now composed retrospectively, so the probability of seeing an exact 1..11 tiling cannot be treated as though the whole construction was preregistered.
