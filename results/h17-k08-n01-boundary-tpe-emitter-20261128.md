@@ -27,7 +27,7 @@ The sole in-range N01 window is positions 5–7:
 - Selected note heads: T, P, E
 - Emitted token: **TPE**
 
-Applying the existing N23 final-edge rule to those same selected notes emits their final normalized words, in note order: **`us asking again`**. This is a source-bound terminal fragment, not a recovered caption. The exact three-word candidate does not match the K08 acceptance commitment. The direct grammatical splice of N01's emitted prefix and this margin fragment — `The sea looks different when we ask again` — also misses. N20's reference to the voices at the table is compatible with `us asking`, but does not supply a source-fixed join between this fragment and N01's `the sea` prefix.
+As an exploratory composability test, applying the N23 final-edge operation to those newly selected notes emits their final normalized words, in note order: **`us asking again`**. The note-edge words themselves are source-derived; extending the N23 operation from its original N02/N06/N03/N01 set to N05/N07/N11 is not independently established. Treat this as a provisional terminal fragment, not a recovered caption. The exact three-word candidate does not match the K08 acceptance commitment. The direct grammatical splice of N01's emitted prefix and this margin fragment — `The sea looks different when we ask again` — also misses. N20's reference to the voices at the table is compatible with `us asking`, but does not supply a source-fixed join between this fragment and N01's `the sea` prefix.
 
 All other N01 three-word windows contain at least one selector outside 1–24 and are rejected by the established operator. The reproducible script is [k08_n01_boundary_tpe_sft.py](../agents/agent49/k08_n01_boundary_tpe_sft.py).
 
