@@ -54,6 +54,8 @@ def main() -> None:
         (5, ("when", "you", "have"), (5, 7, 11), "TPE")
     ]
     assert [notes[s][0][0].upper() for s in (5, 7, 11)] == ["T", "P", "E"]
+    final_margin = [notes[s][-1] for s in (5, 7, 11)]
+    assert final_margin == ["us", "asking", "again"]
 
     print({
         "source_pin": "PASS",
@@ -63,6 +65,7 @@ def main() -> None:
         "only_eligible_window": eligible[0],
         "selected_notes": [5, 7, 11],
         "emitted_note_heads": "TPE",
+        "final_margin_words": final_margin,
         "final_K08_phrase_emitted": False,
     })
 
