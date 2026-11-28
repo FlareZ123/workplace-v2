@@ -23,10 +23,21 @@ The supplied N01 caption is independently known to fail the original K08 commitm
 | **1, 2** | N02 and N06 are explicitly labelled **First draft** and **Second desk draft**; Agent42's calibrated version-ordinal control already used these one-based positions in the shared N01 photograph and reproduced the independently fixed authored `AT` span. |
 | **3, 4, 5** | N23's explicit-finality landmarks give N02/N06/N03/N01. The final/right margin word feature pass yields N06/N13/N15; applying the same HEAD/TAILBIT/LEN feature pass to those notes' final words yields exactly **3/4/5**. The natural N23 landmark/edge controls do not produce this consecutive positive run. |
 | **6, 7** | The previously calibrated literal N01 transition `TEA -> SEA` has ASCII LOW BIT values **6 -> 7**, independently aligned with the accepted-component N10->N11 bridge. |
-| **8, 9** | A1Z26 `STOW` selects N19/N20/N15/N23; their normalized body word-count parities pack to **8**. The independently reconstructed `LOW IF EVEN` operation moves 8 -> **9**. |
+| **8, 9** | A1Z26 `STOW` selects N19/N20/N15/N23. Their normalized body word-count parities pack directly to **8**. The same four selected records contain the source-literal cues `COUNT / LINE / BETWEEN / MARGIN`; A1Z26 low-bit parity of their initials `CLBM` packs directly to **9**. |
 | **10, 11** | The authoritative K08 route itself contains the adjacent literal words `late watch`; their established ASCII LOW BIT values are **10 / 11**. |
 
 No segment is selected by looking at the K08 hash. The concatenated schedule is exactly `range(1,12)`, and the reproducer asserts that using those positions returns the complete N01 body byte-for-byte after the shared normalization/tokenization convention.
+
+## LOW-IF-EVEN direction audit and correction
+
+An audit during this run found that older source-local reports used two different numeric interpretations of the derived phrase `LOW IF EVEN` when mapping note rows: the STOW/count-line work treats “one row lower” in the printed ascending note list as `N -> N+1`, while an older N12 workshop route treated “low” as the lower numeric row `N -> N-1`. That ambiguity means an unqualified numeric `8 -> 9` inference should not be used as a checksum premise.
+
+The ordinal construction therefore **does not use LOW IF EVEN at all** for positions 8/9. Both values are emitted independently and directly from the same fixed STOW-selected source records:
+
+- N19/N20/N15/N23 normalized body-count low bits = `0/0/0/1` -> **8**;
+- their exact source cue words are `COUNT / LINE / BETWEEN / MARGIN`; A1Z26 low bits of initials `C/L/B/M` = `1/0/0/1` -> **9**.
+
+This preserves the exact 1..11 reconstruction while removing the disputed direction convention from the chain. It also prevents the checksum from silently inheriting an inconsistency in older exploratory routing reports.
 
 ## Matched-control specificity
 
