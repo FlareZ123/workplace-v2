@@ -18,7 +18,7 @@ from agents.agent50.k04_xoropp_p16_incremental_synthetic import solve_parent
 from agents.agent50.k04_xoropp_p16_private_ledger import (
     private_path,append_private,read_ledger,SRC_SHA,ANCHOR)
 from agents.agent7.k04_xoropp_p16_subcube_source_local import read_original
-from agents.agent7.k04_xoropp_byte_slip_reducer import assess_state,escrow_hits
+from agents.agent50.k04_xoropp_private_state_replay import test_state,escrow_components
 
 SCHEMA='p16-shared-context-parent-v1'
 
@@ -48,17 +48,18 @@ def source_job(job):
     results=solve_parent(first,parent,ms,retry_ms,cap)
     rows=[]
     counters={'states':0,'coupon_checks':0,'commit_hits':0,
-              'later_replay_matches':0}
+              'later_replay_matches':0,'joint_hits':0}
     verified=[]
     for sub,status,states,retried in results:
         hits=[]
         for state in states:
-            counts,found=assess_state(state,mask,target,endian,order,
-                                      pre,lag,later)
+            counts,found=test_state(state,first,later,mask,target,endian,order,
+                                    pre,lag)
             counters['states']+=1
             counters['coupon_checks']+=counts['candidates']
             counters['commit_hits']+=counts['commit_hits']
             counters['later_replay_matches']+=counts['replay_views']
+            counters['joint_hits']+=counts['joint_hits']
             hits.extend(found)
         verified.extend(hits)
         rows.append({'subcube':sub,'terminal':status,'retried':bool(retried),
@@ -89,9 +90,9 @@ def main():
             1<=ns.parent_count<=4096-ns.start_parent and
             100<=ns.timeout_ms<=ns.retry_ms<=30000 and
             1<=ns.workers<=4 and 1<=ns.max_models<=1024 and
-            0<=ns.max_pre_packets<=16 and
-            0<=ns.max_later_packets<=16 and 1<=ns.min_unknown<=16):
-        ap.error('Invalid bounded settings')
+            0<=ns.max_pre_packets<=8 and
+            0<=ns.max_later_packets<=8 and 1<=ns.min_unknown<=16):
+        ap.error('Invalid bounded settings; source-authorized packet gaps are 0..8')
     root=Path(__file__).resolve().parents[2]
     output=private_path(ns.private_ledger,root,True)
     escrow=private_path(ns.hit_escrow,root,True)
@@ -125,12 +126,13 @@ def main():
            'processed':0,'P16_terminal_UNSAT':0,
            'P16_terminal_UNKNOWN':0,'SAT_states':0,
            'original_full_coupon_checks':0,'commitment_hits':0,
-           'later_retry_matches':0}
+           'later_retry_matches':0,
+           'joint_commitment_and_later_replay_hits':0}
     start=time.monotonic()
     with mp.Pool(ns.workers) as pool:
         for parent,rows,counters,hits in pool.imap_unordered(source_job,tasks,chunksize=1):
             # Verified complete original components are escrowed before cache seal.
-            escrow_hits(escrow,hits)
+            escrow_components(escrow,hits)
             statuses=[r['terminal'] for r in rows]
             row={'schema':SCHEMA,'source_sha256':SRC_SHA,'layout':layout,
                  'anchor_positions':ANCHOR,'parent':parent,
@@ -146,6 +148,7 @@ def main():
             tally['original_full_coupon_checks']+=counters['coupon_checks']
             tally['commitment_hits']+=counters['commit_hits']
             tally['later_retry_matches']+=counters['later_replay_matches']
+            tally['joint_commitment_and_later_replay_hits']+=counters['joint_hits']
             if tally['processed']%8==0 or tally['processed']==len(active):
                 print('AGGREGATE_ONLY '+json.dumps({
                     'method':SCHEMA,'layout':layout,
