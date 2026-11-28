@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Source-private incremental P16 producer with complete original commitment gate.
+"""Source-private incremental P16 producer with exact acceptance-first K04 gate.
 
 Push/pop 16 child cubes of each P12 parent in ONE exact solver context.
 Store all recovered SAT states, terminal UNSAT and UNKNOWN in private 0600
-out-of-repo cache. For every SAT state test complete unchanged K04 commitment
-BEFORE optional REQUESTED3 replay. Selected ACK2 is never a fitting input.
-CI is explicitly forbidden for original-source mode. Supports focusing
-previously inconclusive 16-child parent groups and durable resume.
+out-of-repo cache. For every SAT firstpacket state, test the unchanged K04
+commitment against only complete middle 16-byte packets at zero through eight
+skipped-packet positions, BEFORE optional REQUESTED3 replay. No byte-slip
+windows are used; selected ACK2 is never a fitting input. CI is forbidden for
+original-source mode. Supports focused retries and durable resume.
 """
 from __future__ import annotations
 import argparse,json,multiprocessing as mp,os,time
@@ -78,8 +79,8 @@ def main():
     ap.add_argument('--timeout-ms',type=int,default=350)
     ap.add_argument('--retry-ms',type=int,default=700)
     ap.add_argument('--max-models',type=int,default=32)
-    ap.add_argument('--max-pre-packets',type=int,default=8)
-    ap.add_argument('--max-later-packets',type=int,default=8)
+    ap.add_argument('--max-pre-packets','--max-before-selected-skipped-packets',dest='max_pre_packets',type=int,default=8)
+    ap.add_argument('--max-later-packets','--max-later-skipped-packets',dest='max_later_packets',type=int,default=8)
     ap.add_argument('--workers',type=int,default=2)
     ap.add_argument('--private-ledger',required=True)
     ap.add_argument('--hit-escrow',required=True)
