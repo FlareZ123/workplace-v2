@@ -1,3 +1,4 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent 2 H17 Crosscrew Two Novel Bigrams Manual
 on:
   workflow_dispatch:
@@ -13,6 +14,7 @@ permissions:
 
 jobs:
   k08-crosscrew-two-edits:
+    if: false # Critic retirement: historical-input CI disabled
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
