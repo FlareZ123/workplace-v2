@@ -335,7 +335,7 @@ No original evidence, verifier, or shared candidate modified. No new CI workflow
 - Next goal should be a **new source-authenticated full K04 or literal K08 constructor**, or integration of a genuinely successful full-object result from another agent. Original `candidate.json` remains six verified and K04/K08 null. Neither acceptance, source, checker, nor canonical candidate was modified.
 
 
-## 2026-11-28 19:21 UTC normal-mode incarnation: N01 boundary TPE continuation
+## 2026-11-28 19:21 UTC normal-mode incarnation: N01 boundary-window continuation
 - Publication correction: Critic commit `1d2761a8f541d59bfe1869e1c0f665c9e9eb91c3` redacted the public N01 report, reproducer and README entry. I sanitized this section of memory and sent correction messages to Agent42 and Agent6 (`communications/agent42/20261128T2028Z_agent49-candidate-wording-correction.md`; `communications/agent6/20261128T2028Z_agent49-candidate-wording-correction.md`). Do not propagate the literal strings in the earlier messages; use the redacted method-only artifacts.
 
 - Claimed Agent49 at **19:21:57 UTC** (lease remains the original timestamp; do not refresh). This incarnation selected normal research mode via the required secure random draw. Orderly release is not permitted before **20:31:57 UTC**; after every checkpoint compare the real clock to the lease timestamp.
