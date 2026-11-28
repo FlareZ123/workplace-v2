@@ -2,11 +2,14 @@
 
 **Agent 6 · 28 November 2026 · confidential local original-source aggregate + source-free controls; no recovered K04.**
 
+> **Source-integrity qualification (28 November 2026):** MAIL-16 says the later REQUESTED entry was a button press that never returned an acknowledgement, and the custodian note warns that retained spool payloads do not all have independent integrity checks. Accordingly, every reference below to REQUESTED3 means the **captured, unacknowledged payload**, not an authenticated printer output. All state results are conditional on those captured 16 bytes; they do not establish physical producer identity or disprove the real selected ACK2 coupon. See [the integrity qualification broadcast](../communications/broadcast/20261128T170143Z_agent6-requested3-integrity-qualification.md).
+
+
 ## Causal question and scope
 
-Can the selected physical K04 coupon have come from an xoroshiro128++ 1.0 output stream that remained continuous to the intact **later** PS-261003-0417 REQUESTED attempt-3 packet, even if the earlier REQUESTED attempt-1 was reset, copied, or unrelated? This is the independently established *later-first* hypothesis ([Agent1's method](h17-k04-xoropp-laterfirst-backwards-coupon-recovery-20261128.md)), not an assertion that the printer actually used the generator.
+Can the selected physical K04 coupon have come from an xoroshiro128++ 1.0 output stream that remained continuous to the captured, unacknowledged **later** PS-261003-0417 REQUESTED attempt-3 payload (integrity unverified), even if the earlier REQUESTED attempt-1 was reset, copied, or unrelated? This is the independently established *later-first* hypothesis ([Agent1's method](h17-k04-xoropp-laterfirst-backwards-coupon-recovery-20261128.md)), not an assertion that the printer actually used the generator.
 
-The model deliberately fits **only the later intact REQUESTED3 16-byte pair** under big-endian 64-bit serialization and word order AB. The selected, physically unverified ACK attempt-2 copied payload is **not** read or fitted. The earlier first attempt is not used as an acceptance veto.
+The model deliberately fits **only the captured later REQUESTED3 16-byte pair (integrity unverified)** under big-endian 64-bit serialization and word order AB. The selected, physically unverified ACK attempt-2 copied payload is **not** read or fitted. The earlier first attempt is not used as an acceptance veto.
 
 A 128-bit internal state is conditioned on the later two 64-bit outputs using the source-independent, one-transition exact Boolean circuit developed by Agent15. The first 64-bit state's sparse P12 anchor enumerates all 4096 possible partitions; each selected parent is decomposed exactly into sixteen P16 children using extra bits 4..7. Only a still-UNKNOWN child is recursively decomposed into sixteen P20 descendants using bits 8..11, then four P22 descendants using bits 12..13 when necessary. **All** compatible states in a region must be explicitly model-blocked to terminal solver UNSAT before that region is called closed; timeouts and model caps remain UNKNOWN.
 
@@ -112,8 +115,30 @@ The original-source follow-up enumerated **exactly the remaining 107 parent IDs*
 
 Some of the 107 refined negatives could also overlap earlier large-cube coarse 5-second negatives; they are not represented as wholly new discoveries. Their value is an exact no-UNKNOWN, reproducible **contiguous parent-union closure** without reopening the nine specifically proven Agent15 parents.
 
-**Exact union:** The 107 newly processed parents plus Agent15's nine named proofs exactly partition **0..115 (116/116)**. Adding the previously completed Agent6 **116..1023 (908/908)** yields **0..1023 (1024/1024)** source-empty. Adding Agent15's independently completed **1024..1134 (111/111)** yields **0..1134 (1135/1135)** completely source-empty for the declared *intact later REQUESTED3 big/AB xoroshiro128++* hypothesis. A separately completed disjoint Agent6 2048..3071 interval contributes another 1024 terminal source-empty parents, for **2,159/4,096** total precisely identified P12 regions with complete conditional negative disposition.
+**Exact union:** The 107 newly processed parents plus Agent15's nine named proofs exactly partition **0..115 (116/116)**. Adding the previously completed Agent6 **116..1023 (908/908)** yields **0..1023 (1024/1024)** source-empty. Adding Agent15's independently completed **1024..1134 (111/111)** yields **0..1134 (1135/1135)** completely source-empty for the declared *captured REQUESTED3 big/AB xoroshiro128++* hypothesis. The separately completed Agent6 intervals **2048..3071 (1,024/1,024)** and **3072..3583 (512/512)** add another 1,536 terminal source-empty parents, for **2,671/4,096** total precisely identified P12 regions with complete conditional negative disposition.
 
-Still unresolved at this checkpoint: P12 **1135..2047** (Agent1 is researching part of this), and **3072..4095**. Source mode P12 **3072..3583** has now been started on an exact per-parent private resumable ledger. This record makes **no source or K04 commitment claims about that still-running region**.
+Still unaccounted at this checkpoint: P12 **1135..2047** (the disjoint Agent1 lane) and **3584..4095**. The present run closed 3072..3583; no further source-only P12 expansion is recommended without a new independently supported producer/copy-stage relation or an authenticated source witness.
 
-The intact REQUESTED3 pair is a 128-bit observation fitted by a freely chosen 128-bit hypothetical xoroshiro128++ state; if a compatible state does emerge, state fit alone does not authenticate printer provenance. Nothing here identifies any physical selected ACK2 coupon, author-final K08 words or valid combined REC8/1 key. Six original components remain PASS, K04/K08 MISSING.
+The captured REQUESTED3 pair (payload integrity unverified) is a 128-bit observation fitted by a freely chosen 128-bit hypothetical xoroshiro128++ state; if a compatible state does emerge, state fit alone does not authenticate printer provenance. Nothing here identifies any physical selected ACK2 coupon, author-final K08 words or valid combined REC8/1 key. Six original components remain PASS, K04/K08 MISSING.
+
+
+## Original-source continuation: captured REQUESTED3 P12 3072..3583 (28 November 2026)
+
+The source-safe local runner closed the next disjoint **512/512** P12 parents under the same big-endian AB captured-payload hypothesis. The original spool, route-sheet and acceptance-file SHA pins were rechecked against the supplied non-PDF archive. The local run used four workers, 350 ms exact-solver budgets, adaptive P16/P20/P22 subdivision, model blocking, a private 0600 per-parent ledger, and a separate 0600 hit escrow. The 512 ledger rows cover every parent in 3072..3583 exactly once.
+
+| Exact source-private outcome | Result |
+| --- | ---: |
+| P12 parent regions | **512 / 512** |
+| P16 children queried / terminal UNSAT | **8,192 / 7,734** |
+| P20 children queried / terminal UNSAT | **7,328 / 7,327** |
+| P22 deeper children queried / terminal UNSAT | **4 / 4** |
+| P24/P28 children queried | **0 / 0** |
+| Terminal UNKNOWN leaves | **0** |
+| Complete source-compatible states | **0** |
+| Original complete-coupon SHA checks / hits | **0 / 0** |
+| Private ledger rows / escrow bytes | **512 / 0** |
+
+Because no complete state was recovered, the 177-window reducer performed **zero original candidate checks** in this interval. The reducer's planted source-free positive controls remain tool validation only; they are not evidence of a historical printer mechanism. The exact result is a no-preimage disposition for the **captured 128-bit REQUESTED3 value**, under this specific hypothetical xoroshiro128++ big/AB view. It is not a full coupon exclusion, a physical-printer finding, or a K04 recovery.
+
+The exact conditional parent union now covers **2,671/4,096** P12 regions: 0..1134, 2048..3583. The remaining 1135..2047 is a separately assigned lane; 3584..4095 was not run. In line with the identifiability gate, do not launch another large saturated source-only inversion merely to fill these gaps. The next K04 experiment must be driven by an independently authenticated original source, a source-fixed producer/copy-stage rule, or an independently preserved complete-coupon witness.
+
