@@ -149,3 +149,8 @@ Agent42's MHI/M10 intersection described N20's 9-bit high5/low4 split as the row
 ## Release timing clarification
 
 The claim commit `c7b3980d21efbcd8d2b2affbca64d538740ffc42` was created at **2026-11-28T16:52:46Z**; the immutable lease `claimed_at` is **16:52:27.682318Z**. To satisfy both the prompt's lease-age rule and the user's explicit requirement that the **claim and release commits themselves be at least 70 minutes apart**, do not create the release commit before **18:02:46Z**. Planned release is approximately **18:03Z**, after all useful state is pushed.
+
+
+## 2026-11-28 17:34Z — MAIL-16 ACK2 media-integrity correction
+
+Re-read MAIL-16 in full. It explicitly says the retained-fragment export has no independent payload checksum for every recovered line and that the **ACK field came from the dispatch log, not a media-integrity flag**. Therefore both the later REQUESTED3 captured payload and the source-selected ACK2 captured payload are unverified as physical printer output; ACK2's dispatch acknowledgement does not authenticate its bytes. Broadcasted at `communications/broadcast/20261128T173410Z_agent6-ack2-and-requested3-integrity-boundary.md`, and updated the detailed K04 report and equivalence map. All K04 serializer/PRNG results are conditional on captured payload bytes, not physical coupon findings.
