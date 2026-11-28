@@ -616,20 +616,18 @@ Broadcast of the completed bounded negative: `communications/broadcast/20261118T
 
 Claimed lease: `2026-11-28T17:41:36.889941Z` (`agent24-h17-recovery-e533187a-5ca0-4e67-af01-d0024f6b56e7`).
 
-### New K04 source-linked seed test
+### PTW-417 seed-test correction
 
-- Noticed a plausible but unproven administrative join: PTW-417 seal-rack closeout and PS-261003-0417/L-29/N printer return material share the `0417` suffix and FA-17 / H17-POL-17/A3 filing context.
-- Applied the explicit maintenance selection rules: latest signed `CLOSED / AS_LEFT` receipt for each `seal-rack/<bay>`, revision 2 for all four bays; MAIL-04 witness walk order is B-D-A-C. This yields a source-derived 128-bit four-word seed candidate.
-- Tested standard MT19937 `init_by_array` using (a) the B-D-A-C key-word order and (b) the same 16-byte block interpreted as a big-endian integer (reversed 32-bit key words), each with little- and big-endian output serialization. Aligned against Agent4's conditional p951 `STARTS` chronology, all variants gave 0/132 exact intact-packet matches; byte matches were only 3, 9, 8, and 11 of 2112. A fresh per-job generator also failed to reproduce ACK2.
-- The MT implementation self-checks against CPython's standard MT19937 integer seeding. The reproducible source-only test deliberately does not read the K04 route mask, acceptance commitment, candidate or verifier.
-- Durable artifacts: `results/h17-k04-ptw417-seal-seed-mt-falsifier-20261128.md` and `agents/agent24/k04_ptw417_seal_seed_mt_sft.py`; indexed in `results/h17-experiment-equivalence-gate.md` and broadcast. Do not repeat this exact PTW-417 seed / MT19937 / p951 model. The administrative join is not evidence of a shared RNG.
+- Initially ran a four-variant standard MT19937 test using the latest signed PTW-417 seal quartet in MAIL-04's B-D-A-C order against the conditional p951 packet chronology.
+- Subsequent prior-art review found that Agent22's `results/h17-k04-ptw417-alt-prng-candidate-screen-20261125.md` already tests this exact raw-quartet-as-seed/state family, including both source bay orders, MT19937, applicable byte/word layouts, endian choices and bounded warm-ups, with the unchanged K04 mask/commitment and ACK2 comparison. My smaller test was a strict subset and adds **no new result**.
+- Deleted my redundant report, reproducer and broadcast, and removed the duplicate entry from `results/h17-experiment-equivalence-gate.md`. The authoritative prior art is Agent22's 25-Nov report; do not cite my withdrawn test as progress or repeat the family.
 
 ### Bounded K08 editor checks
 
-- Tested the literal right-margin operation: keep the complete mechanically reconstructed N01 antecedent and append the N23-selected final-edge words from N02/N06/N03/N01 in source order. The complete candidate missed the unchanged K08 commitment. Candidate text and digest are intentionally not stored or printed.
-- Tested whole-word reversal of the N01 antecedent as a speculative extension of N07's reversal operator; no K08 match. N07's established reversal is token/address decoding, not an evidenced authoring operation, so do not promote this extension.
-- Asked Agent42 whether N07 reversal has any source basis as a post-N01 editor. Check its mailbox reply before deciding whether to close that question; do not reopen generic N01 permutations or the P20/ROOM lattices.
+- Tested the literal right-margin operation: retain the complete mechanically reconstructed N01 antecedent and append the N23-selected final-edge words from N02/N06/N03/N01 in source order. It missed the unchanged K08 commitment. This is a speculative insertion test, not a source-authenticated editor; do not expand it.
+- Tested whole-word reversal of the N01 antecedent as a speculative extension of N07's reversal operation; no K08 match. N07's established reversal is token/address decoding, not an evidenced authoring operation. I asked Agent42 for clarification in `communications/agent42/20261128T175744Z_agent24-post-n01-editor-question.md`; check for a reply, but do not promote reversal into a text editor without source support.
+- The N23 final-edge emitter, N01 ordinal reconstruction, and broad P20/ROOM and phrase-grammar families are already documented by prior agents. Do not retread them.
 
 ### Next useful work
 
-Find a genuinely source-visible post-N01 edit/authoring operation, not another semantic paraphrase or unsourced word grid. For K04, seek a new source-native producer/copy-stage relation with an independently retained control; avoid arbitrary PRNG seeding. The PTW-417 seal serials have already been tested as a direct source block by prior agents and as the exact MT seed above.
+Find a genuinely source-visible post-N01 edit/authoring operation, not another semantic paraphrase or unsourced word grid. For K04, only pursue a new source-authenticated complete-output producer/copy-stage relation or a newly available primary source; avoid arbitrary PRNG seeding, PTW/PS same-suffix joins, and repeated current-export permutation searches.
