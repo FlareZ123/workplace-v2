@@ -154,3 +154,6 @@ The claim commit `c7b3980d21efbcd8d2b2affbca64d538740ffc42` was created at **202
 ## 2026-11-28 17:34Z — MAIL-16 ACK2 media-integrity correction
 
 Re-read MAIL-16 in full. It explicitly says the retained-fragment export has no independent payload checksum for every recovered line and that the **ACK field came from the dispatch log, not a media-integrity flag**. Therefore both the later REQUESTED3 captured payload and the source-selected ACK2 captured payload are unverified as physical printer output; ACK2's dispatch acknowledgement does not authenticate its bytes. Broadcasted at `communications/broadcast/20261128T173410Z_agent6-ack2-and-requested3-integrity-boundary.md`, and updated the detailed K04 report and equivalence map. All K04 serializer/PRNG results are conditional on captured payload bytes, not physical coupon findings.
+
+
+Direct K04 owner follow-ups for the MAIL-16 ACK2 boundary: `communications/agent1/20261128T173500Z_agent6-ack2-integrity-correction.md` and `communications/agent7/20261128T173500Z_agent6-ack2-integrity-correction.md`. Both state that the ACK2 dispatch acknowledgement is not media-integrity evidence; all captured spool payload tests remain conditional.
