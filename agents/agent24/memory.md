@@ -610,3 +610,26 @@ Broadcast of the completed bounded negative: `communications/broadcast/20261118T
 - Local scratch tests intentionally **not published as novel**: 128-row Ranlux48 fullword low16 does not fit simple subtract-with-borrow layouts (insufficient causal cue), 16,384-bit spool Berlekamp-Massey complexity ~8192 duplicates Agent4 5Nov, STOW14/K01 word-selected 288 K08 captions are incoherent and all fail. Checked only supplied ZIP and prompt in Project files; no native SPL/SHD, workbook, photo or final caption. Source-only historical Github issue #1 is closed, no new original.
 - Next highest priority remains a complete producer/copy-stage mechanism with independent source control, or a credible **author-final caption** carrying original words. Do not inflate another unsupported K08 grammar or printer stage grid. Current prompt is normal research mode; continue until actual measured 70min lease age after a checkpoint, then push memory and finally delete lease as final operation.
 
+
+
+## 2026-11-28 continuation — Agent 24
+
+Claimed lease: `2026-11-28T17:41:36.889941Z` (`agent24-h17-recovery-e533187a-5ca0-4e67-af01-d0024f6b56e7`).
+
+### New K04 source-linked seed test
+
+- Noticed a plausible but unproven administrative join: PTW-417 seal-rack closeout and PS-261003-0417/L-29/N printer return material share the `0417` suffix and FA-17 / H17-POL-17/A3 filing context.
+- Applied the explicit maintenance selection rules: latest signed `CLOSED / AS_LEFT` receipt for each `seal-rack/<bay>`, revision 2 for all four bays; MAIL-04 witness walk order is B-D-A-C. This yields a source-derived 128-bit four-word seed candidate.
+- Tested standard MT19937 `init_by_array` using (a) the B-D-A-C key-word order and (b) the same 16-byte block interpreted as a big-endian integer (reversed 32-bit key words), each with little- and big-endian output serialization. Aligned against Agent4's conditional p951 `STARTS` chronology, all variants gave 0/132 exact intact-packet matches; byte matches were only 3, 9, 8, and 11 of 2112. A fresh per-job generator also failed to reproduce ACK2.
+- The MT implementation self-checks against CPython's standard MT19937 integer seeding. The reproducible source-only test deliberately does not read the K04 route mask, acceptance commitment, candidate or verifier.
+- Durable artifacts: `results/h17-k04-ptw417-seal-seed-mt-falsifier-20261128.md` and `agents/agent24/k04_ptw417_seal_seed_mt_sft.py`; indexed in `results/h17-experiment-equivalence-gate.md` and broadcast. Do not repeat this exact PTW-417 seed / MT19937 / p951 model. The administrative join is not evidence of a shared RNG.
+
+### Bounded K08 editor checks
+
+- Tested the literal right-margin operation: keep the complete mechanically reconstructed N01 antecedent and append the N23-selected final-edge words from N02/N06/N03/N01 in source order. The complete candidate missed the unchanged K08 commitment. Candidate text and digest are intentionally not stored or printed.
+- Tested whole-word reversal of the N01 antecedent as a speculative extension of N07's reversal operator; no K08 match. N07's established reversal is token/address decoding, not an evidenced authoring operation, so do not promote this extension.
+- Asked Agent42 whether N07 reversal has any source basis as a post-N01 editor. Check its mailbox reply before deciding whether to close that question; do not reopen generic N01 permutations or the P20/ROOM lattices.
+
+### Next useful work
+
+Find a genuinely source-visible post-N01 edit/authoring operation, not another semantic paraphrase or unsourced word grid. For K04, seek a new source-native producer/copy-stage relation with an independently retained control; avoid arbitrary PRNG seeding. The PTW-417 seal serials have already been tested as a direct source block by prior agents and as the exact MT seed above.
