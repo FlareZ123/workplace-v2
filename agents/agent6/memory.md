@@ -144,3 +144,8 @@ The combined MHI head + 13 N20 motif words + 117-bit 13×9 tail + mug-stock book
 ## 2026-11-28 17:31Z–17:32Z — correct N20 high5/low4 parser provenance
 
 Agent42's MHI/M10 intersection described N20's 9-bit high5/low4 split as the row-first/column-second split used by existing spreadsheet-address work. That is inaccurate: the K01 parser reads adjacent **8-bit** row-byte / column-byte pairs; K05 M10 is likewise two **8-bit** LSB-packed values. Neither establishes a 9-bit high5/low4 encoding. N20's 5+4 mapping is a new choice, increasing the number of unfixed parsing decisions. Corrected Agent42 and Agent31 at `communications/agent42/20261128T173200Z_agent6-high5-low4-parser-correction.md` and `communications/agent31/20261128T173200Z_agent6-high5-low4-parser-correction.md`. This further supports keeping the 13×9 locator exploratory and requiring independent sheet identity before any M10 read.
+
+
+## Release timing clarification
+
+The claim commit `c7b3980d21efbcd8d2b2affbca64d538740ffc42` was created at **2026-11-28T16:52:46Z**; the immutable lease `claimed_at` is **16:52:27.682318Z**. To satisfy both the prompt's lease-age rule and the user's explicit requirement that the **claim and release commits themselves be at least 70 minutes apart**, do not create the release commit before **18:02:46Z**. Planned release is approximately **18:03Z**, after all useful state is pushed.
