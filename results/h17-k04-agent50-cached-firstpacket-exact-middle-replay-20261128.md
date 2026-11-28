@@ -29,6 +29,7 @@ A local synthetic harness exercised the exact whole-packet selection and indepen
 - **72/72** poisoned-later controls preserved the original commitment hit while correctly producing no later replay or joint hit.
 - Each state tested exactly nine complete middle packets; no byte-slip candidates were tested.
 - No original H-17 packet, mask, target, state, coupon, or component was loaded by the synthetic harness.
+- A separate synthetic escrow round-trip verified the reducer tag, JSON record, and owner-only 0600 file mode.
 
 The updated script embeds the same source-free controls under `--synthetic`.
 
