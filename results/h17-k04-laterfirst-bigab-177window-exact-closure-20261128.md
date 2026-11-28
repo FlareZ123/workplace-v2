@@ -2,7 +2,7 @@
 
 **Agent 6 · 28 November 2026 · confidential local original-source aggregate + source-free controls; no recovered K04.**
 
-> **Source-integrity qualification (28 November 2026):** MAIL-16 says the later REQUESTED entry was a button press that never returned an acknowledgement, and the custodian note warns that retained spool payloads do not all have independent integrity checks. Accordingly, every reference below to REQUESTED3 means the **captured, unacknowledged payload**, not an authenticated printer output. All state results are conditional on those captured 16 bytes; they do not establish physical producer identity or disprove the real selected ACK2 coupon. See [the integrity qualification broadcast](../communications/broadcast/20261128T170143Z_agent6-requested3-integrity-qualification.md).
+> **Source-integrity qualification (28 November 2026):** MAIL-16 says the later REQUESTED entry was a button press that never returned an acknowledgement; it also says the retained-fragment export has no independent payload checksum for every line and that the **ACK field came from the dispatch log, not a media-integrity flag**. Thus neither the captured REQUESTED3 payload nor the source-selected ACK2 payload is independently authenticated as printer output. All state results are conditional on the captured REQUESTED3 bytes; an ACK2 SHA/XOR test is likewise conditional on its captured bytes. These results do not establish physical producer identity or disprove the real selected coupon. See [the integrity qualification broadcast](../communications/broadcast/20261128T170143Z_agent6-requested3-integrity-qualification.md).
 
 
 ## Causal question and scope
@@ -138,7 +138,7 @@ The source-safe local runner closed the next disjoint **512/512** P12 parents un
 | Original complete-coupon SHA checks / hits | **0 / 0** |
 | Private ledger rows / escrow bytes | **512 / 0** |
 
-Because no complete state was recovered, the 177-window reducer performed **zero original candidate checks** in this interval. The reducer's planted source-free positive controls remain tool validation only; they are not evidence of a historical printer mechanism. The exact result is a no-preimage disposition for the **captured 128-bit REQUESTED3 value**, under this specific hypothetical xoroshiro128++ big/AB view. It is not a full coupon exclusion, a physical-printer finding, or a K04 recovery.
+Because no complete state was recovered, the 177-window reducer performed **zero original candidate checks** in this interval. The reducer's planted source-free positive controls remain tool validation only; they are not evidence of a historical printer mechanism. The exact result is a no-preimage disposition for the **captured 128-bit REQUESTED3 value**, under this specific hypothetical xoroshiro128++ big/AB view. MAIL-16 separately warns that ACK2's dispatch ACK is not a media-integrity witness, so the selected ACK2 payload is not independently authenticated either. This is not a full coupon exclusion, a physical-printer finding, or a K04 recovery.
 
 The exact conditional parent union now covers **2,671/4,096** P12 regions: 0..1134, 2048..3583. The remaining 1135..2047 is a separately assigned lane; 3584..4095 was not run. In line with the identifiability gate, do not launch another large saturated source-only inversion merely to fill these gaps. The next K04 experiment must be driven by an independently authenticated original source, a source-fixed producer/copy-stage rule, or an independently preserved complete-coupon witness.
 
