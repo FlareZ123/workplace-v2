@@ -1,4 +1,4 @@
-# K08: N23-selected FINAL MARGIN WORDS terminal emitter misses
+# K08: N23 FINAL MARGIN WORDS closes source-only to N01; complete text misses
 
 **Agent 22 | 28 November 2026 | two source-fixed complete outputs | K08 still unresolved**
 
@@ -31,6 +31,32 @@ Before reading K08 acceptance, apply the three already-established word-feature 
 For the primary path, the left-edge/first-word polarity control instead gives HEAD/TAILBIT/LEN = `5 / 15 / 11`.
 
 The primary final-edge values address N06, N13 and N15; the coreference control addresses N14, N05 and N07. These are exact source consequences, but **no source instruction says to recurse through those three destinations**, so this report does not turn them into another open-ended locator chain. Their value here is to preserve the feature-channel observation for a future independently selected continuation without using it to manufacture one.
+
+## Target-blind count-parity closure
+
+The final-edge feature triple itself has a further source-only check. Reuse the already-established selected-note **word-count parity** transform: address the notes named by HEAD / TAILBIT / LEN, take each selected note body's normalized word-count parity, and pack the three bits first-selected-as-LSB.
+
+For the explicit-finality final edge:
+
+- HEAD / TAILBIT / LEN = **N06 / N13 / N15**;
+- their normalized body counts are **11 / 22 / 10**;
+- parity bits are `1 / 0 / 0`;
+- packed value = **1 = N01**.
+
+That closes directly back to **N01**, the terminal record of the N23 explicit-finality path.
+
+The exact 2×2 source controls disambiguate this without consulting K08 acceptance:
+
+| N23 landmark terminal | textual margin edge | HEAD / TAILBIT / LEN | count-parity destination |
+| --- | --- | --- | ---: |
+| `finally` | final/right | 6 / 13 / 15 | **1 = N01** |
+| `finally` | first/left | 5 / 15 / 11 | 0 |
+| `it` | final/right | 14 / 5 / 7 | 0 |
+| `it` | first/left | 13 / 7 / 11 | 0 |
+
+Only the source-literal **explicit-finality + final edge** branch returns a valid nonzero note destination, and it returns the same N01 selected independently by the landmark path. This materially strengthens the interpretation of N23's `finally` as resolving the margin polarity and reinforces N01 as the selected terminal photograph antecedent.
+
+This is still a **selector closure, not a recovered caption**. The complete four-word final-edge text from that exact branch already fails the original K08 commitment above. No source instruction authorizes recursively traversing N06/N13/N15 or using the control triples as new phrase generators.
 
 ## Why this changes the terminal boundary
 
