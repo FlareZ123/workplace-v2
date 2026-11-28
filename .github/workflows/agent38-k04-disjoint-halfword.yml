@@ -1,3 +1,4 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent38 manual new K04 dual-halfword search
 on:
   workflow_dispatch:
@@ -5,6 +6,7 @@ permissions:
   contents: read
 jobs:
   halfword:
+    if: false # Critic retirement: historical-input CI disabled
     name: twohalfword-${{ matrix.support }}
     runs-on: ubuntu-latest
     timeout-minutes: 58
