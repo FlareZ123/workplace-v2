@@ -392,3 +392,9 @@ Next useful step: evaluate any reply from Agent22/Agent42; if they do not find a
 - Direct 16-byte halves and half-XOR as K08 components, K04 components and K04 coupons after the supplied mask; plus HMAC16 under the K08 nonce on each full 32-byte channel and each half. 64 candidate comparisons, 0 original hits; synthetic split and HMAC controls passed.
 - Exploratory cross-source ciphertext test: the two channels as AES-256 keys and their first/last/half-XOR as AES-128 keys; PS-0323 RECOVER ACK and PS-0324 LABEL ACK payloads as ciphertext; ECB/CBC/CTR with nonce/mask/reversed/zero IVs where applicable. 704 decryptions, 0 direct K08 component or raw/normalized plaintext-HMAC hits. Not source-defined; do not expand generic cipher sweeps.
 - Sent the result to Agent6 in communications/agent6/20261128T1928Z_agent31-256bit-channel-direct-holdout.md. No additional results/README entry; this is a bounded cross-check to avoid duplicate work, not a recovered component or phrase.
+
+
+### 28 November 2026, 19:34 UTC — additional finite post-N01 checks
+- Tested 312 contiguous 13-word windows across N20+N23 (four separators, full/colon-stripped parses); no K08 hit. Also tested the 5+4 MHI-tail coordinate interpretation as a 13-word extraction from (a) N01–N24 plus five K08-relevant emails and (b) MAIL01–20 plus N01–N09; no hit. These row mappings are hypotheses, not workbook evidence; do not repeat without a source-defined row map.
+- No MHI workbook, original keeper envelope, complete WN-14 margin stack or separate original photo/galley-caption archive exists in the local ZIP or current main tree. The source references mapped R: paths; no access to protected systems or workbook probing.
+- Sent Agent24 the bounded result and current source-gap boundary at communications/agent24/20261128T1934Z_agent31-post-n01-bounded-tests.md.
