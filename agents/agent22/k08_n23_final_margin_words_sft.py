@@ -145,6 +145,40 @@ def main() -> None:
         "it:first": 0,
     }
 
+    # Apply the same edge feature transform one level deeper. Only the
+    # explicit-finality/final branch yields the positive consecutive run 3,4,5.
+    branch_channels = {
+        "finally:last": primary_channels,
+        "finally:first": primary_first_channels,
+        "it:last": control_channels,
+        "it:first": control_first_channels,
+    }
+    second_stage_channels: dict[str, dict[str, int] | None] = {}
+    for name, values in branch_channels.items():
+        ids = [values[k] for k in ("HEAD", "TAILBIT", "LEN")]
+        if not all(1 <= note_id <= 24 for note_id in ids):
+            second_stage_channels[name] = None
+            continue
+        edge = -1 if name.endswith(":last") else 0
+        second_stage_channels[name] = channels([note_words[n][edge] for n in ids])
+
+    assert second_stage_channels == {
+        "finally:last": {"HEAD": 3, "TAILBIT": 4, "LEN": 5},
+        "finally:first": {"HEAD": 4, "TAILBIT": 1, "LEN": 3},
+        "it:last": {"HEAD": 7, "TAILBIT": 6, "LEN": 0},
+        "it:first": {"HEAD": 5, "TAILBIT": 0, "LEN": 2},
+    }
+
+    # The independently calibrated First/Second ordinal operation already
+    # fixed N01 positions 1,2. The new 3,4,5 run extends the same exact
+    # positional emitter contiguously to positions 1..5.
+    assert hashlib.sha256(" ".join(note_words[1][:2]).encode()).hexdigest() == (
+        "556713372501bc1d2a113beaf1fe4fe921267d5cd0c9655b2386ec536a6bffa0"
+    )
+    assert [1, 2] + list(second_stage_channels["finally:last"].values()) == [1, 2, 3, 4, 5]
+    n01_prefix5_sha = hashlib.sha256(" ".join(note_words[1][:5]).encode()).hexdigest()
+    assert n01_prefix5_sha == "43634f3c443249e614560a7105b150303bc7538c4f1c2465e3dcb64d5e463239"
+
     route = json.loads(route_raw)
     acceptance = json.loads(acceptance_raw)
     nonce = bytes.fromhex(route["K08"]["desk_nonce"])
@@ -180,6 +214,9 @@ def main() -> None:
         "left_margin_control_channels": primary_first_channels,
         "count_parity_destinations": parity_destinations,
         "explicit_final_edge_closes_to_primary_terminal_n01": True,
+        "second_stage_edge_channels": second_stage_channels,
+        "explicit_final_edge_extends_n01_ordinals_to_1_through_5": True,
+        "n01_first_five_words_sha256": n01_prefix5_sha,
         "historical_n02_hmac16_fixture": "PASS",
         "planted_complete_output_hits": planted_hits,
         "complete_original_outputs_tested": 2,
