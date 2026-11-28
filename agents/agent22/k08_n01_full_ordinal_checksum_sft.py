@@ -29,10 +29,6 @@ def low_bit(text: str) -> int:
     return pack_lsb([ord(c) & 1 for c in chars])
 
 
-def low_if_even(value: int) -> int:
-    return value + 1 if value % 2 == 0 else value
-
-
 def channels(edge_words: list[str]) -> list[int]:
     head = pack_lsb([((ord(w[0].upper()) - ord("A") + 1) & 1) for w in edge_words])
     tail = pack_lsb([ord(w[-1].lower()) & 1 for w in edge_words])
@@ -133,12 +129,22 @@ def main() -> None:
     ]
     assert matched_middle == [("finally:last", "tea_to_sea")]
 
-    # 8-9: STOW A1Z26 note set -> count parity 8 -> LOW IF EVEN 9.
+    # 8-9: the same STOW-selected four notes emit both values directly.
+    # Count parity gives 8. Their source-literal cue initials COUNT/LINE/
+    # BETWEEN/MARGIN = CLBM; A1Z26 low-bit parity gives 9. This avoids the
+    # historically ambiguous numeric direction of "LOW IF EVEN".
     stow_ids = [ord(c) - ord("A") + 1 for c in "STOW"]
     assert stow_ids == [19, 20, 15, 23]
     stow_selector = pack_lsb([len(notes[n]) & 1 for n in stow_ids])
     assert stow_selector == 8
-    segment_89 = [stow_selector, low_if_even(stow_selector)]
+    cues = ["count", "line", "between", "margin"]
+    for note_id, cue in zip(stow_ids, cues):
+        assert cue in notes[note_id]
+    cue_initial_selector = pack_lsb(
+        [((ord(cue[0].upper()) - ord("A") + 1) & 1) for cue in cues]
+    )
+    assert cue_initial_selector == 9
+    segment_89 = [stow_selector, cue_initial_selector]
     assert segment_89 == [8, 9]
 
     # 10-11: authoritative K08 route's literal adjacent "late watch" cue.
@@ -169,7 +175,7 @@ def main() -> None:
             "draft_ordinals": segment_12,
             "n23_final_margin_recursion": segment_345,
             "tea_to_sea_lowbit": segment_67,
-            "stow_count_low_if_even": segment_89,
+            "stow_count_then_cue_initial_parity": segment_89,
             "route_late_watch_lowbit": segment_1011,
         },
         "ordinal_schedule": schedule,
