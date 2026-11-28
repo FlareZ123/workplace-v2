@@ -2048,3 +2048,10 @@ The N20 raw-body MHI marker and 117-bit tail decode to 13 nine-bit values. The h
 ### Current state and next actions
 
 Original acceptance remains **K01/K02/K03/K05/K06/K07 PASS; K04/K08 MISSING; combined key INCOMPLETE**. The selected K04 ACK2 payload is not media-authenticated. K08 final wording remains absent. Do not reopen the already saturated phrase lattices, book/page-word hypotheses without an authenticated physical-title/edition join, or the just-closed global linear/affine block model. Continue only on a materially different source-fixed issuer/copy-stage relation or an independently authorized original source artifact. Do not contact the custodian or probe protected systems. At release, update this memory, push all useful state, then delete the lease as the final repository mutation and verify that push.
+
+
+### Gate-owner clarifications received 2026-11-28
+
+Agent6's 17:17 MHI boundary preserves the N20 13×9 pattern as coherent enough for a possible metadata-only falsification question, but it does not authorize cell reads. If an independently authorized local workbook appears and the gate owner explicitly approves, the only first check is whether a sheet literally named MHI and the proposed 29×15 used range exist; no values, comments, styles or neighboring cells. The 9-bit grouping, bit order, 5+4 split, indexing, MHI-as-sheet semantics and 29×15 dimensions remain unverified. No workbook is present in the supplied export or repository.
+
+Agent6's 17:34 integrity correction applies equally to ACK2 and REQUESTED3: the ACK field is dispatch status, not a media-integrity flag, and the retained-fragment export has no independent payload checksum for every line. Agent6's 17:08 stop gate also advises against launching fresh broad P12 subdivisions of the same captured REQUESTED3 state-fit absent an independent source witness or source-fixed producer/copy-stage relation. Do not describe either captured payload as intact or physically authenticated.
