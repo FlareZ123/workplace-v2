@@ -71,15 +71,34 @@ def branch_job(args):
     # Agent37's exact model blocker is required: two different states can have
     # the same complete y0,y1 AND the same 12 anchor bits, but different y4,y5.
     models, terminal = query_models(list(first), anchor, timeout_ms)
-    phases = range(4, 6 + 2 * max_skipped, 2)
-    complete_middles = []
-    for state in models:
-        replay = stream(*state, 6 + 2 * max_skipped)
-        if any(tuple(replay[j:j + 2]) == tuple(later) for j in phases):
-            complete_middles.append(tuple(replay[2:4]))
+    candidates, later_candidates, later_replay_states = reduce_states(
+        models, later, max_skipped
+    )
     # Deliberately omit state, branch index and payload from diagnostics.
     status = 'sat' if models else terminal
-    return status, complete_middles, len(models), terminal
+    return (status, candidates, later_candidates, len(models), terminal,
+            later_replay_states)
+
+
+def reduce_states(models, later, max_skipped):
+    """Return all complete coupon candidates and the separate later-replay subset.
+
+    Every SAT state contributes replay[2:4] to candidates before the later
+    REQUESTED3 holdout is considered. The holdout can annotate a candidate,
+    never remove it from the original-commitment test set.
+    """
+    phases = range(4, 6 + 2 * max_skipped, 2)
+    candidates = set()
+    later_candidates = set()
+    later_replay_states = 0
+    for state in models:
+        replay = stream(*state, 6 + 2 * max_skipped)
+        middle = tuple(replay[2:4])
+        candidates.add(middle)
+        if any(tuple(replay[j:j + 2]) == tuple(later) for j in phases):
+            later_candidates.add(middle)
+            later_replay_states += 1
+    return candidates, later_candidates, later_replay_states
 
 
 def main() -> None:
@@ -118,29 +137,44 @@ def main() -> None:
 
     t0 = time.monotonic()
     statuses = {'sat': 0, 'unsat': 0, 'unknown': 0}
-    done = holdout_hits = acceptance_hits = models_examined = 0
+    done = later_replay_states = later_replay_candidates = 0
+    candidate_coupons_checked = acceptance_hits = joint_hits = 0
+    commitment_only_hits = models_examined = 0
     model_blocking_unknown = 0
     with mp.Pool(args.workers) as pool:
         jobs = ((i, first, later, args.timeout_ms,
                  args.max_later_skipped_packets)
                 for i in range(args.start, args.start + args.count))
-        for status, complete_middles, model_count, terminal in pool.imap_unordered(
+        for (status, candidates, later_candidates, model_count, terminal,
+             replay_state_count) in pool.imap_unordered(
                 branch_job, jobs, chunksize=1):
             done += 1
             statuses[status] = statuses.get(status, 0) + 1
             models_examined += model_count
+            later_replay_states += replay_state_count
+            later_replay_candidates += len(later_candidates)
             if terminal == 'unknown':
                 model_blocking_unknown += 1
-            for middle in complete_middles:
-                holdout_hits += 1
+            # Acceptance is checked over every complete candidate, regardless
+            # of whether the later REQUESTED3 diagnostic replayed.
+            for middle in candidates:
+                candidate_coupons_checked += 1
                 coupon = pack(middle, args.endian, args.order)
                 candidate = bytes(v ^ m for v, m in zip(coupon, mask))
                 if hashlib.sha256(candidate).hexdigest() == target:
                     acceptance_hits += 1
+                    if middle in later_candidates:
+                        joint_hits += 1
+                    else:
+                        commitment_only_hits += 1
             if done % 100 == 0:
                 print({'branches_completed': done, 'statuses': statuses,
-                       'complete_later_packet_replays': holdout_hits,
-                       'commitment_hits': acceptance_hits,
+                       'complete_coupon_candidates_checked': candidate_coupons_checked,
+                       'complete_later_packet_replay_states': later_replay_states,
+                       'complete_later_packet_replay_candidates': later_replay_candidates,
+                       'original_commitment_hits': acceptance_hits,
+                       'joint_commitment_and_later_replay_hits': joint_hits,
+                       'commitment_hits_without_later_replay': commitment_only_hits,
                        'complete_first_pair_models_checked': models_examined,
                        'open_model_blocking_branches': model_blocking_unknown,
                        'elapsed_seconds': round(time.monotonic() - t0, 1)},
@@ -155,8 +189,12 @@ def main() -> None:
         'interval': [args.start, args.start + args.count],
         'branches_completed': done,
         'branch_statuses': statuses,
-        'complete_later_packet_replays': holdout_hits,
+        'complete_coupon_candidates_checked': candidate_coupons_checked,
+        'complete_later_packet_replay_states': later_replay_states,
+        'complete_later_packet_replay_candidates': later_replay_candidates,
         'original_K04_commitment_hits': acceptance_hits,
+        'joint_original_K04_commitment_hits': joint_hits,
+        'commitment_hits_without_later_replay': commitment_only_hits,
         'complete_first_pair_models_checked': models_examined,
         'open_model_blocking_branches': model_blocking_unknown,
         'all_branches_examined': args.start == 0 and args.count == 4096,
