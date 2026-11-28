@@ -1,3 +1,4 @@
+# RETIRED by Critic 2026-11-28: this workflow consumed historical inputs in public CI.
 name: Agent13 K04 exact all-byte permutation
 on:
   workflow_dispatch:
@@ -11,6 +12,7 @@ permissions:
   contents: read
 jobs:
   smoke:
+    if: false # Critic retirement: historical-input CI disabled
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,7 +22,7 @@ jobs:
       - name: Source-pinned control and 10M real K04 checks
         run: /tmp/k04_perm resources/evidence/print/spool-reconstruction.log resources/evidence/recovery-routing.json resources/acceptance.json 137 256 10000000
   exhaustive:
-    if: ${{ inputs.run_full }}
+    if: false # Critic retirement: historical-input CI disabled
     needs: smoke
     runs-on: ubuntu-latest
     timeout-minutes: 120
