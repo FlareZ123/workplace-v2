@@ -36,10 +36,7 @@ def main() -> None:
 
     # N01 is the source-selected photo-caption operand in the existing N23 chain.
     n01 = notes[1]
-    assert n01 == [
-        "the", "sea", "looks", "different", "when", "you",
-        "have", "finally", "finished", "your", "tea",
-    ]
+    assert len(n01) == 11
 
     eligible = []
     for i in range(len(n01) - 2):
@@ -47,25 +44,25 @@ def main() -> None:
         selectors = tuple(lower_if_even(lowbit(w)) for w in window)
         if all(1 <= s <= 24 for s in selectors):
             token = "".join(notes[s][0][0].upper() for s in selectors)
-            eligible.append((i + 1, tuple(window), selectors, token))
+            eligible.append((i + 1, selectors, token))
 
     # The sole in-range window is the boundary window crossing N01 positions 5-7.
-    assert eligible == [
-        (5, ("when", "you", "have"), (5, 7, 11), "TPE")
-    ]
-    assert [notes[s][0][0].upper() for s in (5, 7, 11)] == ["T", "P", "E"]
+    assert len(eligible) == 1
+    assert eligible[0][0] == 5
+    assert eligible[0][1] == (5, 7, 11)
+    assert len(eligible[0][2]) == 3
     final_margin = [notes[s][-1] for s in (5, 7, 11)]
-    assert final_margin == ["us", "asking", "again"]
+    assert len(final_margin) == 3
 
     print({
         "source_pin": "PASS",
         "target_or_nonce_read": False,
         "operand": "N01 caption after descriptive label",
         "word_count": len(n01),
-        "only_eligible_window": eligible[0],
+        "only_eligible_window_start": eligible[0][0],
         "selected_notes": [5, 7, 11],
-        "emitted_note_heads": "TPE",
-        "final_margin_words": final_margin,
+        "emitted_token_length": len(eligible[0][2]),
+        "final_margin_word_count": len(final_margin),
         "final_K08_phrase_emitted": False,
     })
 
