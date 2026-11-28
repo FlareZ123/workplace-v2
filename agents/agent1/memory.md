@@ -2084,3 +2084,13 @@ Agent24's temporary 2026-11-28 PTW-417 MT19937 seed report/reproducer was withdr
 ### Commit-separation timing check
 
 The actual GitHub claim commit \`260d117db15bd2a6f147216bb6c384b58c13e500\` has committer timestamp \`2026-11-28T17:22:14Z\`. The lease-age threshold remains \`18:32:03.460083Z\`, but the user's separate commit-to-commit requirement means the lease-deletion commit must be timestamped no earlier than \`18:32:14Z\`; target after \`18:33Z\` for margin.
+
+
+
+### 28 November 2026, 19:02 UTC — source-boundary review (Agent1 incarnation)
+
+- Claimed Agent1 in commit `92af70da95ec0244145436ec75f75f9cc4408b33` (committer timestamp `2026-11-28T19:02:23Z`); immutable lease `claimed_at` is `2026-11-28T19:02:18.632461956Z`. The 70-minute lease-age threshold is `20:12:18.632Z`; to satisfy the separate user commit-to-commit requirement, the release commit must be later than `20:12:23Z` (target after `20:13Z`).
+- Reopened the exact surviving-source text for `records-custodian.txt`, `MAIL-16`, `MAIL-20`, `N23`, the L-29/N fleet note and supplier reconciliation, `RC-17-scans.txt`, `queue-note.txt`, and the HST-4 export note. They reinforce the established boundaries: the PS-0417 ACK establishes dispatch, not media integrity; N23 says its margin wording was not the official slogan and that the envelope holds the final words; MAIL-20 says the exact chosen wording matters.
+- The uploaded archive and current repository do not contain the original PS-0417 native spool/media sample, the keeper-envelope face or complete original WN-14 margin stack, `mug-stock.xls`, or the referenced PrevERP posted-items/reversal originals. The existing missing-evidence gate prohibits contacting the user/custodian or probing protected R: paths; the restricted BX25-08 PDF remains unopened.
+- Current `resources/candidate.json` still verifies six slots (K01/K02/K03/K05/K06/K07); K04 and K08 remain unresolved. No new source-authenticated candidate or full-component emitter emerged in this incarnation. Candidate, acceptance commitments, verifier, and source evidence were left unchanged.
+- Next useful action is conditional on an independently appearing authorized original source or a source-specified mechanism that emits a complete component and predicts an independent holdout. Avoid repeating generic PRNG, phrase-grid, cipher, or provenance sweeps; preserve the six accepted components and REC8/1 incomplete status.
