@@ -18,7 +18,7 @@ from agents.agent50.k04_xoropp_p16_private_ledger import (
     SRC_SHA, ANCHOR, SCHEMA as P16_SCHEMA, private_path, append_private, read_ledger)
 from agents.agent50.k04_xoropp_p18_adaptive_synthetic import refine_parent, exact_models
 from agents.agent7.k04_xoropp_p16_subcube_source_local import read_original
-from agents.agent7.k04_xoropp_byte_slip_reducer import assess_state, escrow_hits
+from agents.agent50.k04_xoropp_private_state_replay import test_state, escrow_components
 
 SCHEMA = 'p18-agent50-refine-firstpair-v1'
 
@@ -58,13 +58,13 @@ def main():
     ap.add_argument('--retry-ms',type=int,default=700)
     ap.add_argument('--escalate-ms',type=int,default=3000,
                     help='Only P18 UNKNOWN children receive an exact larger-budget retry')
-    ap.add_argument('--max-pre-packets',type=int,default=8)
-    ap.add_argument('--max-later-packets',type=int,default=8)
+    ap.add_argument('--max-pre-packets','--max-before-selected-skipped-packets',dest='max_pre_packets',type=int,default=8)
+    ap.add_argument('--max-later-packets','--max-later-skipped-packets',dest='max_later_packets',type=int,default=8)
     ns=ap.parse_args()
     if os.getenv('CI') or os.getenv('GITHUB_ACTIONS'):
         ap.error('Historical-source operation forbidden in public CI')
     if not (1<=ns.limit<=65536 and 100<=ns.timeout_ms<=ns.retry_ms<=ns.escalate_ms<=30000 and
-            0<=ns.max_pre_packets<=16 and 0<=ns.max_later_packets<=16):
+            0<=ns.max_pre_packets<=8 and 0<=ns.max_later_packets<=8):
         ap.error('Invalid search/reducer bounds')
     root=Path(__file__).resolve().parents[2]
     src=private_path(ns.p16_ledger,root,False)
@@ -93,6 +93,7 @@ def main():
         'child_unknown':0,'sat_states':0,'p18_children_escalated':0,
         'complete_coupon_checks':0,
         'commitment_hits':0,'later_replay_hits':0,
+        'joint_commitment_and_later_replay_hits':0,
     }
     t0=time.monotonic()
     for cube in tasks[:ns.limit]:
@@ -115,14 +116,15 @@ def main():
         totals['sat_states']+=len(states)
         found=[]
         for state in states:
-            counts,hits=assess_state(state,mask,target,ns.endian,ns.order,
-                                      ns.max_pre_packets,ns.max_later_packets,later)
+            counts,hits=test_state(state,first,later,mask,target,ns.endian,ns.order,
+                                   ns.max_pre_packets,ns.max_later_packets)
             totals['complete_coupon_checks']+=counts['candidates']
             totals['commitment_hits']+=counts['commit_hits']
             totals['later_replay_hits']+=counts['replay_views']
+            totals['joint_commitment_and_later_replay_hits']+=counts['joint_hits']
             found.extend(hits)
         # Original accepted components must be escrowed BEFORE sealing the cube.
-        escrow_hits(hit,found)
+        escrow_components(hit,found)
         row={
             'schema':SCHEMA,'source_sha256':SRC_SHA,
             'p16_cache_sha256':input_sha,'layout':layout,
