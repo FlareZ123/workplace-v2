@@ -82,6 +82,13 @@ def channels(edge_words: list[str]) -> dict[str, int]:
     return {"HEAD": head, "TAILBIT": tail, "LEN": length}
 
 
+def count_parity_destination(channel_values: dict[str, int], note_words: dict[int, list[str]]) -> int | None:
+    ordered = [channel_values[name] for name in ("HEAD", "TAILBIT", "LEN")]
+    if not all(1 <= note_id <= 24 for note_id in ordered):
+        return None
+    return pack_lsb([len(note_words[note_id]) & 1 for note_id in ordered])
+
+
 def main() -> None:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("resources")
     crew_path = root / "evidence" / "crew" / "noticeboard-and-desk-notes.txt"
@@ -109,10 +116,34 @@ def main() -> None:
     primary_edges = [note_words[n][-1] for n in primary_ids]
     control_edges = [note_words[n][-1] for n in control_ids]
     primary_first_edges = [note_words[n][0] for n in primary_ids]
+    control_first_edges = [note_words[n][0] for n in control_ids]
 
-    assert channels(primary_edges) == {"HEAD": 6, "TAILBIT": 13, "LEN": 15}
-    assert channels(control_edges) == {"HEAD": 14, "TAILBIT": 5, "LEN": 7}
-    assert channels(primary_first_edges) == {"HEAD": 5, "TAILBIT": 15, "LEN": 11}
+    # Structural diagnostics under operators already present in the K08 source program.
+    primary_channels = channels(primary_edges)
+    control_channels = channels(control_edges)
+    primary_first_channels = channels(primary_first_edges)
+    control_first_channels = channels(control_first_edges)
+    assert primary_channels == {"HEAD": 6, "TAILBIT": 13, "LEN": 15}
+    assert control_channels == {"HEAD": 14, "TAILBIT": 5, "LEN": 7}
+    assert primary_first_channels == {"HEAD": 5, "TAILBIT": 15, "LEN": 11}
+    assert control_first_channels == {"HEAD": 13, "TAILBIT": 7, "LEN": 11}
+
+    # Reuse the already-established selected-note word-count parity transform.
+    # Among the exact 2 landmark terminals x 2 margin polarities, only the
+    # source-literal explicit-finality + final-edge branch returns a nonzero
+    # note destination, and it closes back to the branch's terminal N01.
+    parity_destinations = {
+        "finally:last": count_parity_destination(primary_channels, note_words),
+        "finally:first": count_parity_destination(primary_first_channels, note_words),
+        "it:last": count_parity_destination(control_channels, note_words),
+        "it:first": count_parity_destination(control_first_channels, note_words),
+    }
+    assert parity_destinations == {
+        "finally:last": 1,
+        "finally:first": 0,
+        "it:last": 0,
+        "it:first": 0,
+    }
 
     route = json.loads(route_raw)
     acceptance = json.loads(acceptance_raw)
@@ -144,9 +175,11 @@ def main() -> None:
         "primary_landmark_gaps": primary_ids,
         "coreference_control_gaps": control_ids,
         "primary_final_edge_word_count": len(primary_edges),
-        "primary_final_edge_channels": channels(primary_edges),
-        "coreference_final_edge_channels": channels(control_edges),
-        "left_margin_control_channels": channels(primary_first_edges),
+        "primary_final_edge_channels": primary_channels,
+        "coreference_final_edge_channels": control_channels,
+        "left_margin_control_channels": primary_first_channels,
+        "count_parity_destinations": parity_destinations,
+        "explicit_final_edge_closes_to_primary_terminal_n01": True,
         "historical_n02_hmac16_fixture": "PASS",
         "planted_complete_output_hits": planted_hits,
         "complete_original_outputs_tested": 2,
