@@ -136,6 +136,23 @@ def run() -> None:
                         ) == {selected}
                         poisoned_cases += 1
 
+    # One solver-backed end-to-end control exercises the new branch_job
+    # argument, not only the reducer in isolation: the second witness supplies
+    # REQUESTED3 after the first witness's selected coupon at pre-gap 8.
+    anchor = sum(
+        ((WITNESSES[0][0] >> pos) & 1) << j
+        for j, pos in enumerate(POSITIONS)
+    )
+    first = tuple(first_values[0][:2])
+    later = tuple(first_values[1][20:22])
+    status, branch_candidates, branch_later, model_count, terminal, replay_states = branch_job(
+        (anchor, first, later, 12000, 0, 8)
+    )
+    selected = tuple(first_values[0][18:20])
+    assert status == 'sat' and selected in branch_candidates
+    assert selected not in branch_later
+    assert model_count >= 2 and replay_states >= 1
+
     assert cross_state_cases == 648
     assert commitment_only_hits == 648
     assert poisoned_cases == 648
@@ -145,6 +162,7 @@ def run() -> None:
         'commitment_candidate_retention_under_failed_later_holdout': '8/8 PASS',
         'cross_state_selected_gap_and_later_gap_controls': '648/648 PASS',
         'poisoned_later_holdout_candidate_retention': '648/648 PASS',
+        'solver_backed_preselected_gap_branch_job': '1/1 PASS',
         'commitment_hits_without_later_replay': commitment_only_hits,
         'cases_lost_by_forced_immediate_y2_y3_selection': fixed_immediate_misses,
         'selected_whole_packet_positions': 'y2/y3 through y18/y19',
