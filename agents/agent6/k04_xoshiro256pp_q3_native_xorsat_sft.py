@@ -263,7 +263,7 @@ def enumerate_positive(planted, observed, timeout, max_models):
         "status": terminal,
         "count": len(recovered_states),
         "planted": planted in recovered_states,
-        "all_replay": True,
+        "all_replay": bool(recovered_states),
         "seconds": round(time.monotonic() - started, 3),
         "shape": {"vars": circuit.n, "cnf": len(circuit.clauses),
                   "xor": len(circuit.xors)},
