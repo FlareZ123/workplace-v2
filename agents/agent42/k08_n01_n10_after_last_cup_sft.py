@@ -1,4 +1,4 @@
-"""Bounded K08 test: N01 photo opening plus N10's final time clause.
+"""Bounded K08 test: N01 photo-caption opening plus N10's final time clause.
 
 The candidate is built in memory and is never printed. The checker emits only
 PASS/NO_MATCH so neither wording nor the derived component enters public logs.
@@ -20,11 +20,18 @@ ACCEPTANCE = ROOT / "resources/acceptance.json"
 
 
 def note_body(source: str, note_id: str) -> str:
+    """Return the body line following a note's separate header line."""
+    lines = source.splitlines()
     prefix = f"{note_id} /"
-    for line in source.splitlines():
+    for index, line in enumerate(lines):
         if line.startswith(prefix):
-            return line.split(": ", 1)[1]
-    raise ValueError("required note not found")
+            for following in lines[index + 1 :]:
+                if not following.strip():
+                    continue
+                if re.match(r"N\\d{2} /", following):
+                    break
+                return following.strip()
+    raise ValueError("required note body not found")
 
 
 def tokens(text: str) -> list[str]:
@@ -32,8 +39,12 @@ def tokens(text: str) -> list[str]:
 
 
 def construct_candidate(source: str) -> str:
-    """Copy N01's four-token visual opening and N10's final four-token clause."""
-    photo = tokens(note_body(source, "N01"))
+    """Copy N01's four-token caption opening and N10's final four-token clause."""
+    photo_body = note_body(source, "N01")
+    if ":" not in photo_body:
+        raise ValueError("N01 caption delimiter not found")
+    photo_caption = photo_body.split(":", 1)[1]
+    photo = tokens(photo_caption)
     desk = tokens(note_body(source, "N10"))
     if len(photo) < 4 or len(desk) < 4:
         raise ValueError("source note is shorter than the frozen extraction")
@@ -56,7 +67,7 @@ def main() -> int:
         code = 0 if accepted else 1
 
     print(json.dumps({
-        "hypothesis": "N01-opening-plus-N10-final-clause",
+        "hypothesis": "N01-caption-opening-plus-N10-final-clause",
         "status": status,
     }))
     return code
