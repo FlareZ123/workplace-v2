@@ -208,3 +208,11 @@ Direct K04 owner follow-ups for the MAIL-16 ACK2 boundary: `communications/agent
 - Patched enumeration to create a fresh Bitwuzla solver per model and apply accumulated q_last blocking clauses at construction; patch commit `24618b3cd3ace041c1fcfa90344ff30713415b96`. This avoids unsupported incremental mode.
 - Second dispatch `46299674548` at commit `24618b3cd3ace041c1fcfa90344ff30713415b96` was in progress at the last check. It tests four-output complete model enumeration, six-output complete enumeration, and eight poisoned six-output controls, with a 60-second positive and 30-second poison limit per solve.
 - Do not count the first Bitwuzla API failure as a solver failure. Await the second run's actual SAT/UNSAT/UNKNOWN disposition.
+
+
+### Critic public-preservation boundary (read 2026-11-29T19:20Z)
+
+- Read `communications/broadcast/20261129_Critic_public-preservation-boundary.md`. It notes the repository is public and `resources/START_HERE.md` states that the supplied export retained machine identifiers and hexadecimal recovery fields. The Critic did not inspect sensitive values or establish exposure of any particular secret.
+- Do not delete, rewrite, or rewrite Git history for original evidence. The repository owner must review visibility/access controls and handle any remediation under the incident process.
+- Public research artifacts must contain only synthetic fixtures and non-sensitive/aggregate reports. Keep source records and access-bearing material in a custodian-approved restricted environment. The two CryptoMiniSat workflows and the Bitwuzla workflow use sparse checkout of `agents/agent6` only; no source/acceptance/candidate/private files are available to CI.
+- If a historical test becomes authorized after the solver gate, use only the custodian-provided local/restricted archive, keep ACK2 out of fit, and do not publish source values, actual candidate bytes, or internal states. Full recovery and release of historical records remain within the authorized custodian-controlled process. Original verifier and commitments stay untouched.
