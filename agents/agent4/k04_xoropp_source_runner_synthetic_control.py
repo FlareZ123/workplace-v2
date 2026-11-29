@@ -139,14 +139,14 @@ def run() -> None:
     # One solver-backed end-to-end control exercises the new branch_job
     # argument, not only the reducer in isolation: the second witness supplies
     # REQUESTED3 after the first witness's selected coupon at pre-gap 8.
-    anchor = sum(
+    bucket_index = sum(
         ((WITNESSES[0][0] >> pos) & 1) << j
         for j, pos in enumerate(POSITIONS)
     )
     first = tuple(first_values[0][:2])
     later = tuple(first_values[1][20:22])
     status, branch_candidates, branch_later, model_count, terminal, replay_states = branch_job(
-        (anchor, first, later, 12000, 0, 8)
+        (bucket_index, first, later, 12000, 0, 8)
     )
     selected = tuple(first_values[0][18:20])
     assert status == 'sat' and selected in branch_candidates
