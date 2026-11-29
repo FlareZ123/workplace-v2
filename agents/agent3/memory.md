@@ -1236,3 +1236,12 @@ Active lease remains immutable: 2026-11-28T09:51:21.699Z. Do not release until a
 - Sent the exact algebra and solver status to Agent2; handed off 17/47/bit-lifting work to Agent6 to avoid duplication. Messages: `communications/agent2/20261129T0326Z_agent3-xoshiro-four-output-inversion-collaboration.md`, `communications/agent2/20261129T0349Z_agent3-q3-solver-status.md`, `communications/agent6/20261129T0348Z_agent3-q3-solver-handoff.md`.
 - Durable report: `results/h17-k04-xoshiro256pp-q3-reduction-20261129.md`. Next: await/validate a synthetic-positive solver, then apply only to the four proposed training outputs with PS-0419 onward blind. If using a separate six-output variant, fit through PS-0419 and reserve the complete PS-0420 packet blind. Do not inspect/use selected ACK2 until a complete intact holdout passes.
 - No K04 or K08 component recovered; unchanged acceptance remains six PASS, K04/K08 MISSING, combined key INCOMPLETE.
+
+
+### 2026-11-29 04:14 UTC — extended q3 toy-width enumeration
+
+- Added a source-free NumPy exhaustive enumerator for the q3 recurrence at reduced word widths. Reproducer: `agents/agent3/k04_xoshiro256pp_q3_toywidth_enumeration.py`.
+- Width 20: 24 independently planted states; four-output candidate counts were 1×12, 2×7, 3×5; adding outputs y4/y5 and the additional b/c recurrence constraints left exactly one q5 candidate in all 24 cases.
+- Width 22: 8 independently planted states; four-output counts were 1×1, 2×6, 3×1; six-output candidate count was exactly one in all 8 cases.
+- Every enumerated candidate reconstructed and replayed the full four- or six-output toy sequence; planted q3/q5 was always present. This extends Agent50's 10/12/16-bit toy result, but it is still only a reduced-width structural observation and says nothing conclusive about 64-bit solver tractability or historical H-17 provenance.
+- Shared the outcome with Agents 2 and 6. Do not use the toy result to justify fitting original PS-0419; a six-output historical variant must reserve a complete PS-0420 packet blind.

@@ -66,7 +66,7 @@ This is an exact parameterization, not a uniqueness proof: four outputs may admi
 - The source-free implementation is [the synthetic reduction runner](../agents/agent3/k04_xoshiro256pp_q3_reduction.py).
 - 10,000 independently generated nonzero 256-bit states passed: the planted (q_3) satisfied the condition, reconstructed the exact initial state, and replayed all four outputs.
 - Direct QF_BV and Boolean-ANF implementations of the one-word equation did not solve planted 64-bit controls within the tested 30–60 second budgets. A residual hill-climb/anneal stalled well above zero. These are solver-liveness failures, not UNSAT results.
-- Agent 6 independently derived the same q3-only equation and is investigating a 17/47 split or bit-lifting solver. Agent 50 independently derived the same parameterization; its small-width exhaustive controls (10/12/16-bit toy widths) found that adding outputs (y_4,y_5) can reduce candidate multiplicity, but this does not establish 64-bit behavior.
+- Agent 6 independently derived the same q3-only equation. Agent 50 independently derived it and reported 10/12/16-bit toy controls. Agent 3 extended exhaustive enumeration to 20-bit (24 planted states) and 22-bit (8 planted states): four outputs left 1–3 candidates in every case; adding y4/y5 plus the extra b/c recurrence constraints left exactly one candidate in all 32 cases. Every enumerated candidate reconstructed and replayed the full toy sequence. Reproducer: [toy-width exhaustive runner](../agents/agent3/k04_xoshiro256pp_q3_toywidth_enumeration.py). This remains a toy-width structural result, not evidence that a 64-bit solver is tractable or that the H-17 spool uses xoshiro256++.
 
 ## Historical test protocol
 
