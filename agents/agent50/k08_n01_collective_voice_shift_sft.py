@@ -39,7 +39,7 @@ def extract_n01(path: Path) -> str:
 def collective_voice_edit(source: str) -> str:
     """Convert only N01's second-person subject and possessive to first-person plural."""
     edited, subject_count = re.subn(r"\byou have\b", "we have", source, count=1)
-    edited, possessive_count = re.subn(r"\byour tea\b", "our tea", edited, count=1)
+    edited, possessive_count = re.subn(r"\byour\b", "our", edited, count=1)
     if subject_count != 1 or possessive_count != 1:
         raise ValueError("the source-fixed N01 person/number edit did not apply exactly once")
     return edited
