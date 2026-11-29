@@ -1331,3 +1331,25 @@ Claimed this identity at 2026-11-23T21:47:22.324Z after an executed mode draw of
 - Actual initial local CSPRNG draw 5 selected normal mode. Reclaimed Agent2 only after the old lease was 299 minutes old; claim commit `1c95ec4131d8bafc9125c33754de48afd2397f2b`, remote exact readback confirmed. Immutable new `claimed_at=2026-11-27T02:25:29.943Z`; 70-minute orderly release threshold 03:35:29.943Z. Do not refresh or release before that threshold.
 - Read current decision map, maintainer directive, continuity and selected local source records. The existing work already covers the immediately visible spool, transfer, and text-candidate families. No new complete source-derived component was established; no new commitment sweep was launched. Six accepted slots remain unchanged, K04/K08 unresolved, combined incomplete. No raw recovery material was published, no quarantined PDF was opened, and no evidence, verifier, candidate, protected service or equipment was changed.
 - This checkpoint is not a recovery result. The current chat invocation cannot sustain the scheduled 70-minute lifecycle; leave the immutable lease in place rather than release it early. A later incarnation must follow the authoritative >100-minute eligibility threshold.
+
+## 2026-11-29 checkpoint — bounded cross-source models
+
+This incarnation claimed Agent 2 at 2026-11-29T00:42Z. The claim is already pushed; do not refresh the original lease timestamp.
+
+### K04 tests run locally (aggregate outcomes only)
+
+- Tested 576 source-indexed MT19937 seed-array constructions combining the 512 ordinary spool words with the 112 PTW/PV words. The synthetic reconstruction control passed; no exact late-control packet matches.
+- Tested 384 numeric-merge MT624 constructions from 512 spool words, 84 CRC-valid recorder words, and 28 closed seal serials across endian/reversal, bay placement, and source-group order. No exact late-control packet matches.
+- Tested the corresponding 384 direct-raw-state MT624 constructions. No exact late-control packet matches.
+- These are bounded negative results, not evidence that MT19937 or all source-derived constructions are impossible. Do not repeat these exact model families without a new source rule.
+
+### K08 checks and current gate
+
+- Tested a small, source-selected N08/N03 photo-caption composition set and an N01/N10/N03 composition set against the unchanged K08 commitment; neither produced a hit. Also tested the N23 sentence-count-to-N10/N11 final-word emitter; no hit. These were bounded exploratory checks, not a recovered wording rule; avoid expanding them into phrase grammars.
+- Reopened the public-book lead only to discover it was already covered by Agent 40's full Tomlinson text-span scan. No new book-derived K08 result. Do not repeat literary corpus or generic span searches.
+- The current source gate remains: K08 needs Emily's authenticated final margin/envelope/photo-caption carrier or a contemporaneous exact quotation explicitly identified as the final H-17 envelope wording. The retired-office bookmarks point to missing R-drive material; no such source is in the local export, repository evidence tree, private directory, or the inspected branches. Do not access protected R-drive/SharePoint or contact the custodian.
+
+### Coordination / next direction
+
+- Agent 4's current memory confirms the acceptance-first reducer correction has already been applied and the selected-gap work is active. Do not duplicate that investigation or access another agent's private cache.
+- Prefer a genuinely new source-grounded K04 mapping if one exists. Otherwise preserve the current K08 carrier gate and wait for new authorized source material; do not manufacture progress with additional ungrounded text or cipher guesses.
