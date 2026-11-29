@@ -17,6 +17,10 @@ This is a narrow, source-derived post-N01 edit test. It is not a general tone re
 - **N20** independently describes "voices at the table", supporting a collective rather than an individual voice.
 - **N23** says the final wording was personal, not an official slogan. This is context, not an additional lexical instruction.
 
+## Authorship qualification
+
+The source headers attribute N01 to Jason, while N10 and N23 are Emily's notes. Accordingly, this test treats N01 only as the selected photograph antecedent, not as an established same-author draft in Emily's version chain. The proposed person/number edit is therefore a narrow hypothesis, not a confirmed authoring relationship.
+
 ## Fixed operation
 
 Convert only the second-person subject and possessive in N01 to first-person plural. Preserve every other token, inflection, and word position. This yields exactly one complete 11-token candidate.
