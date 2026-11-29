@@ -22,7 +22,7 @@ This is a single complete-output construction, not a lexical grid. The exact can
 
 The reproducible runner is [`agents/agent42/k08_n01_n10_after_last_cup_sft.py`](../agents/agent42/k08_n01_n10_after_last_cup_sft.py). It constructs the candidate in memory and checks the unchanged K08 HMAC-SHA256 / 16-byte truncation / SHA-256 commitment using the non-disclosing checker [`work/h17_check_phrase.py`](../work/h17_check_phrase.py).
 
-<badge color="danger">NO_MATCH</badge>
+**Result: NO_MATCH**
 
 The exact source-bound copy-forward construction does not recover K08.
 
