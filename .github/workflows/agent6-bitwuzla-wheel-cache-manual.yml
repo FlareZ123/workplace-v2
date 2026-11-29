@@ -1,0 +1,26 @@
+name: Agent 6 Bitwuzla wheel cache for restricted local solver use
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download pinned public Bitwuzla wheel
+        run: |
+          python -m pip download --disable-pip-version-check --only-binary=:all: --dest wheelhouse bitwuzla==0.9.1
+      - name: Upload wheel as short-lived artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bitwuzla-0.9.1-cp312-wheel
+          path: wheelhouse/*.whl
+          retention-days: 1
