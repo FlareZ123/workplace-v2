@@ -2,9 +2,11 @@
 """LOCAL-ONLY original-source application of the zero-external-state-bit xoroshiro128++ erasure solver.
 
 The conditional model treats PS-261003-0417 REQUESTED attempts 1 and 3 as
-two-output packets separated by the selected erased pair and up to eight
-additional unobserved pairs before REQUESTED3. The selected middle is always
-outputs 2 and 3; only the later independent holdout phase can vary.
+two-output packets. After fitting REQUESTED1, it tests complete 16-byte coupon
+packets at whole-output positions 2,4,...,18 (zero through eight unobserved
+packets before the selected coupon). REQUESTED3 replay is a separate diagnostic
+at positions strictly after each candidate coupon, with zero through eight
+additional unobserved packets. Neither gap nor stream continuity is authenticated.
 The physical coupon and the generator identity are NOT authenticated.
 
 This tool reads only three named non-PDF text files, never scans archives or
@@ -66,13 +68,15 @@ def pack(pair: tuple[int, int], endian: str, order: str) -> bytes:
 
 
 def branch_job(args):
-    idx, first, later, timeout_ms, max_skipped = args
+    (idx, first, later, timeout_ms, max_later_skipped,
+     max_before_selected_skipped) = args
     anchor = sum(((idx >> j) & 1) << pos for j, pos in enumerate(POSITIONS))
     # Agent37's exact model blocker is required: two different states can have
-    # the same complete y0,y1 AND the same 12 anchor bits, but different y4,y5.
+    # the same complete y0,y1 AND the same 12 anchor bits, but different later
+    # outputs. Every SAT state contributes every bounded whole-packet candidate.
     models, terminal = query_models(list(first), anchor, timeout_ms)
     candidates, later_candidates, later_replay_states = reduce_states(
-        models, later, max_skipped
+        models, later, max_later_skipped, max_before_selected_skipped
     )
     # Deliberately omit state, branch index and payload from diagnostics.
     status = 'sat' if models else terminal
@@ -80,24 +84,39 @@ def branch_job(args):
             later_replay_states)
 
 
-def reduce_states(models, later, max_skipped):
-    """Return all complete coupon candidates and the separate later-replay subset.
+def reduce_states(models, later, max_later_skipped_packets,
+                  max_before_selected_skipped_packets=0):
+    """Return every whole-coupon candidate and a separate later-replay subset.
 
-    Every SAT state contributes replay[2:4] to candidates before the later
-    REQUESTED3 holdout is considered. The holdout can annotate a candidate,
-    never remove it from the original-commitment test set.
+    For each complete first-packet SAT state, test whole 16-byte packets at
+    output positions 2,4,...,18 (0..8 unobserved packets before selection).
+    For each selected position, REQUESTED3 replay is sought only strictly
+    AFTER that candidate, with 0..8 additional unobserved packets. Replay
+    annotates candidates; it never removes one from the original commitment set.
     """
-    phases = range(4, 6 + 2 * max_skipped, 2)
     candidates = set()
     later_candidates = set()
     later_replay_states = 0
+    n_outputs = 6 + 2 * (
+        max_before_selected_skipped_packets + max_later_skipped_packets
+    )
     for state in models:
-        replay = stream(*state, 6 + 2 * max_skipped)
-        middle = tuple(replay[2:4])
-        candidates.add(middle)
-        if any(tuple(replay[j:j + 2]) == tuple(later) for j in phases):
-            later_candidates.add(middle)
-            later_replay_states += 1
+        replay = stream(*state, n_outputs)
+        state_replayed = False
+        for before_skipped in range(max_before_selected_skipped_packets + 1):
+            selected_start = 2 + 2 * before_skipped
+            middle = tuple(replay[selected_start:selected_start + 2])
+            candidates.add(middle)
+            later_starts = range(
+                selected_start + 2,
+                selected_start + 4 + 2 * max_later_skipped_packets,
+                2,
+            )
+            if any(tuple(replay[j:j + 2]) == tuple(later)
+                   for j in later_starts):
+                later_candidates.add(middle)
+                state_replayed = True
+        later_replay_states += int(state_replayed)
     return candidates, later_candidates, later_replay_states
 
 
@@ -111,6 +130,7 @@ def main() -> None:
     p.add_argument('--workers', type=int, default=4)
     p.add_argument('--timeout-ms', type=int, default=5000)
     p.add_argument('--max-later-skipped-packets', type=int, default=0)
+    p.add_argument('--max-before-selected-skipped-packets', type=int, default=0)
     p.add_argument('--summary-json', type=Path)
     args = p.parse_args()
 
@@ -120,6 +140,8 @@ def main() -> None:
         p.error('The interval must lie inside 0..4095')
     if not 0 <= args.max_later_skipped_packets <= 8:
         p.error('max-later-skipped-packets must be 0..8')
+    if not 0 <= args.max_before_selected_skipped_packets <= 8:
+        p.error('max-before-selected-skipped-packets must be 0..8')
     if not (1 <= args.workers <= 4 and 100 <= args.timeout_ms <= 30000):
         p.error('workers must be 1..4 and timeout-ms 100..30000')
 
@@ -143,7 +165,8 @@ def main() -> None:
     model_blocking_unknown = 0
     with mp.Pool(args.workers) as pool:
         jobs = ((i, first, later, args.timeout_ms,
-                 args.max_later_skipped_packets)
+                 args.max_later_skipped_packets,
+                 args.max_before_selected_skipped_packets)
                 for i in range(args.start, args.start + args.count))
         for (status, candidates, later_candidates, model_count, terminal,
              replay_state_count) in pool.imap_unordered(
@@ -181,11 +204,13 @@ def main() -> None:
                       flush=True)
 
     result = {
-        'model': 'conditional_xoroshiro128pp_1.0',
-        'hypothesis': 'requested1 / erased ACK2 / requested3 sequential stream',
+        'model': 'conditional_xoroshiro128pp_1.1',
+        'hypothesis': 'requested1 / whole selected coupon / requested3 later-stream diagnostic',
         'layout': args.endian + '/' + args.order,
         'external_state_bits': 0,
         'max_later_skipped_packets': args.max_later_skipped_packets,
+        'max_before_selected_skipped_packets': args.max_before_selected_skipped_packets,
+        'selected_packet_positions_per_firstpair_state': args.max_before_selected_skipped_packets + 1,
         'interval': [args.start, args.start + args.count],
         'branches_completed': done,
         'branch_statuses': statuses,
