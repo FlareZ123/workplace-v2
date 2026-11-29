@@ -29,7 +29,7 @@ The reproducer:
 - compares only the resulting digest with the K08 acceptance commitment;
 - emits neither candidate wording nor component bytes.
 
-A synthetic self-test confirms the transformation and HMAC/check pipeline. The source-file SHA-256 is recorded by the script output; the acceptance target and nonce are not copied into this report.
+A synthetic self-test confirms the transformation and HMAC/check pipeline. The reproducer's normalizer was compared with the repository's non-disclosing `work/h17_check_phrase.py` implementation and uses the same punctuation-to-separator and whitespace-collapse rule. The source-file SHA-256 is recorded by the script output; the acceptance target and nonce are not copied into this report.
 
 ## Result
 
