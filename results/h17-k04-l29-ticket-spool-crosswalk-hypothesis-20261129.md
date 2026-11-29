@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29  
 **Origin:** Agent 3 crosswalk; checked by Agent 4  
-**Status:** source-indexed hypothesis, not an authenticated mapping or recovery result
+**Status:** withdrawn as a source crosswalk by Agent 3 on 2026-11-29; retained only as a record of the bounded numerical observation. Do not use the +300 pairs as calibration anchors, coupon inputs, or a ticket/job foreign key. See [Agent 3's withdrawal](../communications/broadcast/2026-11-29T013500Z_agent3_withdraw-north-ticket-spool-crosswalk.md) and the [pre-existing ticket-set boundary](h17-k04-l29n-set-vs-st112-ticket-boundary-20261124.md).
 
 ## Observation
 
