@@ -103,37 +103,44 @@ class Q3Model:
             self.u[t] = xor(self.q[t], self.q[t + 1])
             self.b[t] = xor(self.d[t], self.u[t])
 
-        opts = Options()
-        opts.set(Option.PRODUCE_MODELS, True)
-        opts.set(Option.INCREMENTAL, True)
-        self.solver = bitwuzla.Bitwuzla(self.tm, opts)
+        self.constraints = []
         for t in range(len(observed) - 3):
             shifted = op(Kind.BV_SHL, self.b[t], self.val(17))
             rhs = xor(xor(self.b[t], shifted), self.q[t + 1])
-            self.solver.assert_formula(op(Kind.EQUAL, self.b[t + 2], rhs))
+            self.constraints.append(op(Kind.EQUAL, self.b[t + 2], rhs))
 
-    def check(self, timeout):
+    def make_solver(self, blocked):
+        opts = Options()
+        opts.set(Option.PRODUCE_MODELS, True)
+        solver = bitwuzla.Bitwuzla(self.tm, opts)
+        for constraint in self.constraints:
+            solver.assert_formula(constraint)
+        for q_last in blocked:
+            equal = self.tm.mk_term(
+                Kind.EQUAL, [self.q[-1], self.val(q_last)]
+            )
+            solver.assert_formula(self.tm.mk_term(Kind.NOT, [equal]))
+        return solver
+
+    @staticmethod
+    def check(solver, timeout):
         started = time.monotonic()
-        self.solver.configure_terminator(
+        solver.configure_terminator(
             lambda: time.monotonic() - started >= timeout
         )
-        return self.solver.check_sat()
+        result = solver.check_sat()
+        return result, time.monotonic() - started
 
-    def value(self, term):
-        return int(self.solver.get_value(term).value(16), 16)
+    @staticmethod
+    def value(solver, term):
+        return int(solver.get_value(term).value(16), 16)
 
-    def recover_state(self):
-        q0 = self.value(self.q[0])
-        d0 = self.value(self.d[0])
-        b0 = self.value(self.b[0])
-        b1 = self.value(self.b[1])
-        return (q0, b0, b0 ^ b1 ^ q0, d0)
-
-    def block_last(self, q_last):
-        equal = self.tm.mk_term(
-            Kind.EQUAL, [self.q[-1], self.val(q_last)]
-        )
-        self.solver.assert_formula(self.tm.mk_term(Kind.NOT, [equal]))
+    def recover_state(self, solver):
+        q0 = self.value(solver, self.q[0])
+        d0 = self.value(solver, self.d[0])
+        b0 = self.value(solver, self.b[0])
+        b1 = self.value(solver, self.b[1])
+        return (q0, b0, b0 ^ b1 ^ q0)
 
 
 def result_name(result):
@@ -151,20 +158,21 @@ def enumerate_positive(planted, observed, timeout, max_models):
                 "all_replay": False, "seconds": 0.0}
 
     model = Q3Model(observed)
+    blocked = []
     started = time.monotonic()
     states = []
     terminal = "UNKNOWN"
     while len(states) < max_models:
-        result = model.check(timeout)
+        solver = model.make_solver(blocked)
+        result, _ = model.check(solver, timeout)
         terminal = result_name(result)
         if result != Result.SAT:
             break
-        recovered = model.recover_state()
+        recovered = model.recover_state(solver)
         if outputs(recovered, len(observed)) != observed:
             raise AssertionError("Bitwuzla model failed independent full-output replay")
         states.append(recovered)
-        q_last = model.value(model.q[-1])
-        model.block_last(q_last)
+        blocked.append(model.value(solver, model.q[-1]))
     else:
         terminal = "MODEL_LIMIT"
 
@@ -179,7 +187,8 @@ def enumerate_positive(planted, observed, timeout, max_models):
 
 def solve_poison(observed, timeout):
     model = Q3Model(observed)
-    result = model.check(timeout)
+    solver = model.make_solver([])
+    result, _ = model.check(solver, timeout)
     return result_name(result)
 
 
