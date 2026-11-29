@@ -13,7 +13,7 @@ This is a narrow, source-derived post-N01 edit test. It is not a general tone re
 ## Source basis
 
 - **N01** is the photograph caption selected by the existing N23 margin/edge analysis.
-- **MAIL-10 / N10** says the desk copy was meant to sound like "us", rather than like a quarterly report.
+- **N10** (the desk-copy note) says the wording was meant to sound like "us", rather than like a quarterly report.
 - **N20** independently describes "voices at the table", supporting a collective rather than an individual voice.
 - **N23** says the final wording was personal, not an official slogan. This is context, not an additional lexical instruction.
 
