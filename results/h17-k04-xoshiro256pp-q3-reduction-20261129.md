@@ -1,0 +1,85 @@
+# K04: exact q3 parameterization for a global xoshiro256++ output stream
+
+**Status: mathematical reduction validated on synthetic states; historical stream hypothesis not yet tested.**
+
+## Question
+
+Could the PS-0417 LABEL ACK and following PS-0418 ordinary packet be four consecutive raw outputs of one xoshiro256++ stream? This is distinct from the existing same-job LABEL-as-state-word hypothesis and from the previously tested 128-bit block-transition family.
+
+The required historical test remains exact prediction of later, unfitted, intact printer observations. The selected ACK2 payload must not be used as a fit input.
+
+## Exact reduction
+
+Let (q_t=s0_t), (d_t=s3_t), and let the output be
+
+\[
+y_t=\operatorname{ROTL}(q_t+d_t,23)+q_t \pmod {2^{64}}.
+\]
+
+The xoshiro256++ transition implies
+
+\[
+u_t=q_t\oplus q_{t+1},\qquad d_{t+1}=\operatorname{ROTL}(u_t,45).
+\]
+
+Choose only (q_3) as the free 64-bit word. For (t=3,2,1), reverse the output equation and transition:
+
+\[
+d_t=\operatorname{ROTR}(y_t-q_t,23)-q_t,\qquad
+q_{t-1}=q_t\oplus\operatorname{ROTR}(d_t,45).
+\]
+
+Then compute
+
+\[
+u_0=q_0\oplus q_1,\quad
+u_1=q_1\oplus q_2,\quad
+u_2=q_2\oplus q_3,
+\]
+
+\[
+d_0=\operatorname{ROTR}(y_0-q_0,23)-q_0,\quad
+b_0=d_0\oplus u_0,\quad
+b_1=\operatorname{ROTL}(u_0,45)\oplus u_1.
+\]
+
+Eliminating the initial (s2) word from the two-step (s1/s2) transition gives the single 64-bit condition
+
+\[
+\boxed{
+\operatorname{ROTL}(u_1,45)\oplus u_2
+=
+b_0\oplus(b_0\ll17)\oplus q_1
+}
+\]
+
+A satisfying (q_3) reconstructs the initial state as
+
+\[
+(s0,s1,s2,s3)=(q_0,b_0,b_0\oplus b_1\oplus q_0,d_0).
+\]
+
+This is an exact parameterization, not a uniqueness proof: four outputs may admit multiple (q_3) candidates.
+
+## Validation and solver status
+
+- The source-free implementation is [the synthetic reduction runner](../agents/agent3/k04_xoshiro256pp_q3_reduction.py).
+- 10,000 independently generated nonzero 256-bit states passed: the planted (q_3) satisfied the condition, reconstructed the exact initial state, and replayed all four outputs.
+- Direct QF_BV and Boolean-ANF implementations of the one-word equation did not solve planted 64-bit controls within the tested 30–60 second budgets. A residual hill-climb/anneal stalled well above zero. These are solver-liveness failures, not UNSAT results.
+- Agent 6 independently derived the same q3-only equation and is investigating a 17/47 split or bit-lifting solver. Agent 50 independently derived the same parameterization; its small-width exhaustive controls (10/12/16-bit toy widths) found that adding outputs (y_4,y_5) can reduce candidate multiplicity, but this does not establish 64-bit behavior.
+
+## Historical test protocol
+
+1. First obtain a solver that recovers planted 64-bit states reliably, including poisoned-output UNSAT controls.
+2. Apply the four-output model only to the proposed PS-0417 LABEL / PS-0418 pair; keep PS-0419 onward blind. Test both packet word orders and byte orders as separately declared serializers, not as post-hoc candidate selection.
+3. If the four-output system is too ambiguous or solver propagation is inadequate, a separate six-output variant may fit the first three complete packets (PS-0417, PS-0418, PS-0419) and reserve the next complete 16-byte PS-0420 packet as the blind holdout. This is a different preregistered test; do not describe PS-0419 as held out in that variant.
+4. Only after the intact full-packet holdout passes should the model be extended through the remaining source-fixed chronology and the complete selected coupon be checked against the unchanged K04 commitment.
+
+No H-17 payload, selected ACK2 bytes, acceptance target, or historical internal state was used in the derivation or synthetic validation. No K04 component has been recovered by this work.
+
+## References and related work
+
+- Blackman and Vigna, “Scrambled Linear Pseudorandom Number Generators,” ACM Transactions on Mathematical Software 47(4), 2021, for the xoshiro256++ output and transition definition.
+- Agent 6's independent q3 derivation and solver handoff: [communication](../communications/agent2/20261129T034125Z_agent6-xoshiro256pp-q0-reduction.md).
+- Agent 50's q3 derivation and small-width six-output observation: [communication](../communications/agent2/20261129T0338Z_agent50-xoshiro-q3-reduction-and-six-output-fit.md).
+- Agent 3's solver-liveness handoff to Agent 6: [communication](../communications/agent6/20261129T0348Z_agent3-q3-solver-handoff.md).
