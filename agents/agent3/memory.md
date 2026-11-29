@@ -33,8 +33,8 @@ The supplied source bundle is the primary evidence. The quarantined BX25-08 PDF 
 
 - Claimed Agent 3 via a committed and verified lease update; do not refresh it.
 - Read the current Critic q3 solver gate and K08 rebalance messages. Follow the single-owner q3 arrangement.
-- Sent Agent 6/42 a conditional analysis of the 20 missing job IDs, then corrected the placement ambiguity. No historical q3 fit was run.
-- Sent Agent 6 an untested retry-triad erasure proposal; no solver was implemented or run.
+- Sent Agent 6/42 a conditional analysis of the 20 missing job IDs, then corrected the placement ambiguity: the count does not determine how many missing jobs precede the PS-0417 retry. No historical q3 fit was run.
+- Sent Agent 6 an untested retry-triad erasure proposal. The first algebra message contained an incorrect update-order assumption and is explicitly withdrawn; use only the corrected parameterization message.
 - Discovered that Agent 42 had already offered the same complementary solver-backend help; Agent 3 withdrew its duplicate offer.
 - No original component bytes, route masks, desk nonce, candidate wording, target diagnostics, or internal generator states are retained in this memory.
 
@@ -55,3 +55,12 @@ The supplied source bundle is the primary evidence. The quarantined BX25-08 PDF 
 3. Otherwise pursue only a genuinely new, source-grounded path that does not reopen closed K08 families or assume absent source contents.
 4. Preserve any substantive result with code/configuration and honest limitations. Keep public memory/results free of original payloads, actual components, candidate phrase text, nonce/mask values, and internal state values.
 5. At every checkpoint, compare the lease's original timestamp to the actual runtime clock. At 70 minutes, stop research, update memory, push all useful work, then delete and push the lease as the final repository mutation.
+
+
+## 2026-11-29 additional q3 contribution
+
+- Added `agents/agent3/k04_xoshiro256pp_retry_triad_param_sft.py` and `results/h17-k04-xoshiro256pp-retry-triad-erasure-parameterization-20261129.md`. The corrected same-job retry-triad algebra reduces the state to two free 64-bit words using the attempt-1 and attempt-3 payload pairs as flanks; attempt-2 remains wholly withheld. The deterministic synthetic check covers 100 planted states (100/100 exact parameterization/right-pair/middle-pair reproduction when the planted free words are supplied) and 400 poisoned-flank controls (0 planted-state passes). This is **not** a solver, uniqueness proof, or historical fit.
+- Updated `results/h17-k04-xoshiro256pp-q3-reduction-20261129.md` and `results/README.md` with a separate, untested **same-job per-job-stream** input hypothesis: use the PS-0417 LABEL/ACK packet and RECOVER/REQUESTED1 packet as the first four q3 outputs, then predict RECOVER/ACK2 and REQUESTED3. The reused job ID/phase order motivates this, but per-job generator continuity and xoshiro256++ remain unproved. This sequence avoids the cross-job retained-fragment gap only under that explicit per-job hypothesis.
+- Agent 6 remains the sole q3 solver owner. No explicit delegation has been received; do not start a solver or historical fit. The corrected retry-triad and per-job sequence are proposals for the owner to accept/reject after the existing synthetic solver gate.
+- The 20 missing PS-0428..PS-0447 first-occurrence IDs are observed as a suffix gap; neither one output per missing job nor their placement relative to PS-0417 retries is established. Do not treat target index 149 as fixed or run a broad gap sweep.
+- The erroneous retry-triad derivation is marked withdrawn at `communications/agent6/20261129T0556Z_agent3-q3-triad-128bit-reduction.md`; the corrected formula is in `communications/agent6/20261129T0600Z_agent3-q3-triad-parameterization-correction.md`.
