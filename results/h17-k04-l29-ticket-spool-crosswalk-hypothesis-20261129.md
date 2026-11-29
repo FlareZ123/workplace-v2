@@ -20,6 +20,25 @@ In the retained spool payload array, each ticket suffix plus 300 matches a job s
 
 The order above is chronological; it differs from binder tab order. A broader check across all 129 unique jobs in the retained spool log finds 128 first occurrences at payload index = job suffix minus 300: PS-0300 through PS-0427 occupy indices 0 through 127. The sole outlier is PS-0448, first seen at index 131; the retained log has no first occurrences for suffixes 0428–0447, while the three later PS-0417 RECOVER records occupy indices 128–130. This supports a general spool-log indexing pattern, not a proven ticket crosswalk. The +300 relation between ST tickets and PS jobs remains inferred: none of the cited source records explicitly states that an ST ticket maps to a PS job by this arithmetic rule. Treat it as a candidate selection rule, not an established source fact.
 
+## Frozen-rule held-out test
+
+Before this check, the rule was fixed as: for an active Stores ticket ST-n, the candidate receipt-label job is PS-261003-(n+300), and its first-occurrence payload index should equal n. The five L-29/N binder tickets are the original training set. The held-out set uses current L-29/S and L-29/W postings, L-28 old-month controls, and the L-30 pending control. Superseded R2/VOID and R4/HELD rows are excluded.
+
+| Cohort | Tickets | Predicted jobs present | Exact first-index matches | Absent |
+|---|---:|---:|---:|---:|
+| L-29/N training | 5 | 5 | 5 | 0 |
+| L-29/S held-out | 5 | 1 | 1 | 4 |
+| L-29/W held-out | 2 | 0 | 0 | 2 |
+| L-28 old-month controls | 2 | 2 | 2 | 0 |
+| L-30 pending control | 1 | 0 | 0 | 1 |
+| **Total** | **15** | **8** | **8** | **7** |
+
+The three observed held-out matches are ST-121 → PS-0421 at index 121, ST-087 → PS-0387 at index 87, and ST-098 → PS-0398 at index 98. The seven absent predictions are PS-0430, PS-0435, PS-0442, PS-0451, PS-0457, PS-0464 and PS-0476. There are **zero mismatches among the eight observed predicted jobs**.
+
+A nearby-offset comparison from +290 through +310 gives zero exact first-index matches for every offset except +300, which gives all eight. This is meaningful held-out support for the numerical rule, beyond the original L-29/N selection. It still does not make the namespace join source-authenticated: no cited record explicitly says that ticket ST-n generates receipt job PS-(n+300).
+
+The register's PS-0417 (L-29/N), PS-0448 (L-29/S) and PS-0420 (L-29/W) are set-level printer-route jobs, not one-to-one ticket receipt labels; do not count them as individual ticket matches or mismatches. The seven absent predictions lie outside the retained job range or are otherwise not represented in this export. Absence is not a mismatch.
+
 ## Target-job structure
 
 The print-fleet return register explicitly associates PS-261003-0417 with ESC-N / L-29/N / FA-17 / H17-POL-17/A3. In the spool reconstruction, PS-0417 has:
