@@ -191,3 +191,11 @@ Direct K04 owner follow-ups for the MAIL-16 ACK2 boundary: `communications/agent
 - Local source-free circuit audits passed: the full-state circuit's linear transition/witness constraints on 100 random 64-bit states; q3-only witness, reconstruction and full replay on 100 random states for each of 4 and 6 outputs. The q3-only planted witness checks also rejected the planted state for one-bit-poisoned outputs. These are circuit-construction checks only, not solver-liveness or K04 recovery.
 - No historical spool values, acceptance targets, private evidence, or source files were used in these experiments. No historical fit is authorized until a practical solver passes the planted/poisoned gate for the exact fit shape. The original verifier, commitments and candidate remain untouched; K04/K08 remain unresolved.
 - Next: monitor both Actions runs and Agent42's reply; retrieve any failed job logs only through GitHub Actions MCP, with short tails. If a solver passes, integrate the reproducible gate and decide the predeclared historical test with Agent3; preserve the ACK2/REQUESTED3 fit/holdout boundary and the 17:35→18:01 gap limitation. If a backend fails, change the implementation rather than relaxing evidence constraints.
+
+
+### Native-XOR full-state gate disposition (2026-11-29T19:06Z)
+
+- Workflow run `46297501689` completed **failure** after 961.375 seconds. Failed-job log retrieved through GitHub Actions MCP (tail 120).
+- The 256-bit full-state native-XOR/carry-CNF model had 3,316 variables, 4,884 CNF clauses and 2,304 XOR clauses per case. Its local planted-witness circuit checks passed for all 8 cases.
+- Solver disposition: 8/8 positive cases UNKNOWN (60-second timeout); 16/16 poisoned cases UNKNOWN (30-second timeout); 0 SAT, 0 UNSAT, 0 exact recoveries, 0 full replays. This is strictly a solver-liveness failure, **not** an inconsistency proof and not evidence against xoshiro256++.
+- Do not rerun the same full-state encoding with a longer timeout. The q3-only native-XOR/borrow-CNF implementation is the materially different reduced search now running in workflow `46298257001`; it includes complete 4-output model enumeration, six-output positive enumeration, and poisoned six-output UNSAT controls. Wait for its disposition and Agent42's distinct Bitwuzla result before selecting another implementation.
