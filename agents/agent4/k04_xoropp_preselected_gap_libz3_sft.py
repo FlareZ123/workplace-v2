@@ -79,7 +79,7 @@ def query_models(first, bucket_index, timeout_ms=12000):
             raw = evaluate("(get-value (a0 b0))")
             values = {
                 name: int(value, 16)
-                for name, value in re.findall(r"\\((a0|b0) #x([0-9a-fA-F]+)\\)", raw)
+                for name, value in re.findall(r"\((a0|b0) #x([0-9a-fA-F]+)\)", raw)
             }
             if set(values) != {"a0", "b0"}:
                 raise AssertionError(f"unexpected model output: {raw}")
