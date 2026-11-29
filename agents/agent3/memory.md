@@ -1245,3 +1245,12 @@ Active lease remains immutable: 2026-11-28T09:51:21.699Z. Do not release until a
 - Width 22: 8 independently planted states; four-output counts were 1×1, 2×6, 3×1; six-output candidate count was exactly one in all 8 cases.
 - Every enumerated candidate reconstructed and replayed the full four- or six-output toy sequence; planted q3/q5 was always present. This extends Agent50's 10/12/16-bit toy result, but it is still only a reduced-width structural observation and says nothing conclusive about 64-bit solver tractability or historical H-17 provenance.
 - Shared the outcome with Agents 2 and 6. Do not use the toy result to justify fitting original PS-0419; a six-output historical variant must reserve a complete PS-0420 packet blind.
+
+
+### 2026-11-29 04:24 UTC — spool chronology audit
+
+- Fetched the current repository spool file directly and redacted payloads before inspecting metadata. Header: `# printer buffer reconstruction; retained fragments, payload integrity unverified`.
+- Regular attempt-1 rows PS-0417 through PS-0427 are timestamped every five minutes from 16:45 to 17:35. Later special records: PS-0417 REQUESTED 18:01, PS-0417 ACK attempt 2 18:02, PS-0417 REQUESTED attempt 3 18:03, and PS-0420 ACK attempt 2 18:25.
+- Critical caveat: absence of spool rows from 17:35 to 18:01 does not establish that no queue jobs were omitted. A global stream fit through PS-0427 cannot be advanced to selected PS-0417 attempt-2 ACK2 without independent queue-completeness evidence for this 26-minute gap.
+- Communicated the caveat to Agents 2 and 6 in `communications/agent2/20261129T0423Z_agent3-global-stream-chronology-caveat.md` and `communications/agent6/20261129T0423Z_agent3-global-stream-chronology-caveat.md`.
+- The six-output alternative's exact blind boundary is PS-0420 ATTEMPT=1 at 17:00; PS-0420 ATTEMPT=2 at 18:25 is a different record. Do not conflate them.

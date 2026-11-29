@@ -8,6 +8,8 @@ Could the PS-0417 LABEL ACK and following PS-0418 ordinary packet be four consec
 
 The required historical test remains exact prediction of later, unfitted, intact printer observations. The selected ACK2 payload must not be used as a fit input.
 
+The current spool file header says **“retained fragments, payload integrity unverified.”** The regular attempt-1 rows PS-0417 through PS-0427 are timestamped every five minutes from 16:45 to 17:35. The later special records are PS-0417 REQUESTED at 18:01, ACK attempt 2 at 18:02, REQUESTED attempt 3 at 18:03, and PS-0420 ACK attempt 2 at 18:25. The 26-minute gap from 17:35 to 18:01 is not proven queue-complete by the retained-fragment export. Consequently, even a successful fit/prediction through PS-0427 must **not** be advanced to the selected 18:02 ACK2 unless independent evidence establishes that no queue records were omitted in that gap.
+
 ## Exact reduction
 
 Let (q_t=s0_t), (d_t=s3_t), and let the output be
@@ -72,10 +74,10 @@ This is an exact parameterization, not a uniqueness proof: four outputs may admi
 
 1. First obtain a solver that recovers planted 64-bit states reliably, including poisoned-output UNSAT controls.
 2. Apply the four-output model only to the proposed PS-0417 LABEL / PS-0418 pair; keep PS-0419 onward blind. Test both packet word orders and byte orders as separately declared serializers, not as post-hoc candidate selection.
-3. If the four-output system is too ambiguous or solver propagation is inadequate, a separate six-output variant may fit the first three complete packets (PS-0417, PS-0418, PS-0419) and reserve the next complete 16-byte PS-0420 packet as the blind holdout. This is a different preregistered test; do not describe PS-0419 as held out in that variant.
-4. Only after the intact full-packet holdout passes should the model be extended through the remaining source-fixed chronology and the complete selected coupon be checked against the unchanged K04 commitment.
+3. If the four-output system is too ambiguous or solver propagation is inadequate, a separate six-output variant may fit the first three complete packets (PS-0417, PS-0418, PS-0419) and reserve the complete PS-0420 ATTEMPT=1 packet at 17:00 as the blind holdout. This is a different preregistered test; do not describe PS-0419 as held out in that variant. PS-0420 ATTEMPT=2 at 18:25 is a separate record.
+4. Only after the intact full-packet holdout passes should the model be extended through the remaining regular attempt-1 run. Do not extrapolate across the 17:35→18:01 retained-fragment gap to the selected ACK2 without independent queue-completeness evidence; only then may the complete selected coupon be checked against the unchanged K04 commitment.
 
-No H-17 payload, selected ACK2 bytes, acceptance target, or historical internal state was used in the derivation or synthetic validation. No K04 component has been recovered by this work.
+No H-17 payload, selected ACK2 bytes, acceptance target, or historical internal state was used in the derivation or synthetic validation. The spool chronology is retained-fragment evidence, so the gap before the special ACK2 remains an independent obstacle to target extrapolation. No K04 component has been recovered by this work.
 
 ## References and related work
 
