@@ -18,7 +18,7 @@ In the retained spool payload array, each ticket suffix plus 300 matches a job s
 | ST-106 | PS-261003-0406 | 106 | RECOVER | store |
 | ST-112 | PS-261003-0412 | 112 | LABEL | bench |
 
-The order above is chronological; it differs from binder tab order. The +300 relation is inferred from the matching suffixes and record indices. None of the cited source records explicitly states that an ST ticket maps to a PS job by this arithmetic rule. Treat it as a candidate selection rule, not an established source fact.
+The order above is chronological; it differs from binder tab order. A broader check across all 129 unique jobs in the retained spool log finds 128 first occurrences at payload index = job suffix minus 300: PS-0300 through PS-0427 occupy indices 0 through 127. The sole outlier is PS-0448, first seen at index 131; the retained log has no first occurrences for suffixes 0428–0447, while the three later PS-0417 RECOVER records occupy indices 128–130. This supports a general spool-log indexing pattern, not a proven ticket crosswalk. The +300 relation between ST tickets and PS jobs remains inferred: none of the cited source records explicitly states that an ST ticket maps to a PS job by this arithmetic rule. Treat it as a candidate selection rule, not an established source fact.
 
 ## Target-job structure
 
