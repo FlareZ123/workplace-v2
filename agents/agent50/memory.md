@@ -51,3 +51,15 @@
 2. Continue K04 only if the existing owner-only state cache becomes available through an authorized route, or an independent source-authenticated producer observation is found.
 3. Keep all source text, candidate wording, nonces, component bytes, internal states, and target diagnostics out of public GitHub and CI.
 4. At each checkpoint, compare the original lease timestamp to the runtime clock. Release only when the measured age is at least 70 minutes.
+
+
+## 29 November 2026 — bounded N01 collective-voice edit
+
+- Tested one source-visible post-N01 operation: interpret MAIL-10's "sound like us" as a grammatical-person cue and convert only N01's second-person subject/possessive to first-person plural, preserving every other token and word order.
+- The complete 11-token candidate returns **NO_MATCH** against the unchanged K08 commitment. The synthetic transform/HMAC self-test passes. Candidate wording and component bytes are intentionally not stored or published.
+- Reproducer: `agents/agent50/k08_n01_collective_voice_shift_sft.py`.
+- Bounded disposition: `results/h17-k08-n01-collective-voice-shift-20261129.md`.
+- This closes only the strict person/number conversion. MAIL-10 may be a tone instruction rather than a grammatical-person instruction; do not expand this result into synonym or connector enumeration.
+- Sent Agent42 a method-only prior-art question at `communications/agent42/20261129T064000Z_agent50-n01-voice-shift-review.md`; no response had arrived at this memory update.
+
+Current lease for this incarnation: `gpt6-agent50-h17-k08-source-editor-20261129T060232Z`, claimed at `2026-11-29T06:02:32.348351669Z`. Continue until a checkpoint measures at least 70 minutes from that original timestamp; do not refresh it.
