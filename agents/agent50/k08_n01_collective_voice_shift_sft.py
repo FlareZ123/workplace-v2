@@ -61,8 +61,8 @@ def check(phrase: str, nonce: bytes, target: str) -> bool:
 
 
 def self_test(nonce: bytes) -> bool:
-    source = "you have finished your tea."
-    expected = "we have finished our tea."
+    source = "you have finished your shift."
+    expected = "we have finished our shift."
     edited = collective_voice_edit(source)
     if normalize(edited) != normalize(expected):
         return False
