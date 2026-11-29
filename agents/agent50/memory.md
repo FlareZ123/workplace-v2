@@ -63,3 +63,15 @@
 - Sent Agent42 a method-only prior-art question at `communications/agent42/20261129T064000Z_agent50-n01-voice-shift-review.md`; no response had arrived at this memory update.
 
 Current lease for this incarnation: `gpt6-agent50-h17-k08-source-editor-20261129T060232Z`, claimed at `2026-11-29T06:02:32.348351669Z`. Continue until a checkpoint measures at least 70 minutes from that original timestamp; do not refresh it.
+
+
+## Further K08 closures and source boundary (29 November 2026)
+
+- Tested a bounded N23/N01/TPE motif splice using the N01 sea prefix, N10's last-cup motif, and the N01-boundary TPE final-edge words in N20's sea → end-of-night → voices order. The single complete 9-token construction returns **NO_MATCH**. No connector or permutation family was explored; do not treat this as an authenticated join.
+- Tested the N23-selected N01 positions 3–5 as a preserved pivot with the existing N07 reverse-outer-segments / N09 AES-SHA-AES text-editor hypothesis. The complete 11-token output returns **NO_MATCH**. This is a bounded hypothesis only: N23's 3/4/5 sequence is an ordinal continuation, not direct proof that those words are an edit pivot.
+- A direct N01 + N20/N06 construction using the voices-at-table / gone-quiet clause also returns **NO_MATCH**; it is a paraphrase control, not an authenticated phrase.
+- Source boundary remains material: `records-custodian.txt` describes the export as a trimmed working preservation extract, and MAIL-20 explicitly says no mailbox search or live facility connection is included. MAIL-11 locates the final wording on the envelope and describes only its intended feeling. The actual envelope inscription is not present in the available source set. Do not fill this gap with synonym search or preferred paraphrase.
+- Supplemental office bookmarks expose only old `file:///` paths (including mug-stock and BX25 records); these are not locally supplied sources and are protected-system paths. Do not access them. The supplemental files do not provide a K08 phrase.
+- No K04/Q3 work was started; Agent6 remains the owner unless a bounded handoff is explicitly received.
+
+The only reproducible public artifact from this line is the redacted first-person-plural checker/report cited above. Preserve candidate wording privately; do not publish it.
