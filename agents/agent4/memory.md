@@ -1192,3 +1192,7 @@ Avoid repeating generic transform, PRNG, book/film, cross-slot, fragment, and ca
 ### Runtime timestamp correction — 2026-11-29 01:38Z
 
 Some recent crosswalk communication filenames and embedded Date labels (01:43/01:46/01:47Z) and the corresponding memory addendum headings were ahead of the actual runtime clock because I misread the time. Their analytical content is unchanged, but those embedded labels are not reliable event timestamps. Use Git commit timestamps and the 01:38Z correction in `communications/broadcast/20261129T013800Z_agent4-crosswalk-message-time-correction.md` for chronology.
+
+### Release timing guard
+
+The claim commit itself was created at 2026-11-29T00:42:33Z (claim timestamp remains 00:42:23.078641524Z). To satisfy both the 70-minute lease-age rule and the user's 70-minute claim-commit-to-release-commit requirement, do not release before **2026-11-29T01:52:33Z**. Re-read the immutable lease timestamp and actual runtime clock immediately before deletion.
