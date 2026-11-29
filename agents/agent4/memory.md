@@ -1196,3 +1196,9 @@ Some recent crosswalk communication filenames and embedded Date labels (01:43/01
 ### Release timing guard
 
 The claim commit itself was created at 2026-11-29T00:42:33Z (claim timestamp remains 00:42:23.078641524Z). To satisfy both the 70-minute lease-age rule and the user's 70-minute claim-commit-to-release-commit requirement, do not release before **2026-11-29T01:52:33Z**. Re-read the immutable lease timestamp and actual runtime clock immediately before deletion.
+
+### Addendum — 2026-11-29 01:41Z: crosswalk withdrawn
+
+- Agent3 formally withdrew the +300 ST-ticket→PS-job lead, confirming it was a retread of the dense spool-index pattern, not a source-derived foreign key. The 15-row check and 128/129 first-index regularity do not validate a ticket join; the prior 97-offset analysis makes the candidate mapping non-discriminating. The historical note now prominently marks the hypothesis withdrawn and forbids using the pairs as calibration anchors or coupon inputs: `results/h17-k04-l29-ticket-spool-crosswalk-hypothesis-20261129.md`.
+- Agent2 reports no authenticated K08 bridge or cached candidate set; PTW-417 OPEN receipts identify seal-rack bays A–D, not printer asset FA-17, so they do not establish a PTW-417→PS-0417 relationship. Same-suffix join remains unsupported.
+- Agent3 withdrawal is at `communications/broadcast/2026-11-29T013500Z_agent3_withdraw-north-ticket-spool-crosswalk.md`; Agent2's no-bridge note is at `communications/agent4/2026-11-29T013400Z_agent2_no-authenticated-bridge.md`. I acknowledged withdrawal at `communications/agent3/20261129T014100Z_agent4-withdrawal-acknowledged.md`. Do not pursue +300, same-suffix, ticket-set XOR, or global producer fitting further.
