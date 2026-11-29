@@ -1,0 +1,33 @@
+name: Agent 6 K04 xoshiro256++ q3 Bitwuzla synthetic gate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent6-xoshiro256pp-q3-bitwuzla-synthetic
+  cancel-in-progress: false
+
+jobs:
+  q3-positive-and-poisoned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout only the source-safe solver directory
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: agents/agent6
+          sparse-checkout-cone-mode: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned Bitwuzla backend
+        run: python -m pip install --disable-pip-version-check bitwuzla==0.9.1
+      - name: Enumerate four-output fit models and validate six-output controls
+        run: |
+          set -o pipefail
+          python -u agents/agent6/k04_xoshiro256pp_q3_bitwuzla_sft.py \
+            --cases 4 --positive-timeout 60 --poison-timeout 30 --max-models 4
