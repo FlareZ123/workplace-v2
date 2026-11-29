@@ -27,7 +27,7 @@ A standalone local reducer harness using the same stream, packet positions, cand
 - **648/648** poisoned-later controls: changing the later packet never removed the original-commitment candidate;
 - **576/648** cases would be missed by a reducer that forced selection to y2/y3.
 
-The public regression `agents/agent4/k04_xoropp_source_runner_synthetic_control.py` now contains these cross-state and poisoned-later controls, plus a solver-backed `branch_job` control for a selected packet at pre-gap 8. The reducer-only harness was executed locally; the complete solver-backed repository regression was added but was not executed in this invocation.
+The public regression `agents/agent4/k04_xoropp_source_runner_synthetic_control.py` now contains these cross-state and poisoned-later controls, plus a solver-backed `branch_job` control for a selected packet at pre-gap 8. A separate standalone libz3 QF_BV control, `agents/agent4/k04_xoropp_preselected_gap_libz3_sft.py`, encodes the exact xoroshiro128++ recurrence, enumerates exactly the two synthetic first-packet/P12 collision witnesses (terminal UNSAT), and checks that the pre-gap-8 candidate remains in the commitment set while only the other witness replays the later packet. A locally equivalent libz3 run passed. The complete solver-backed repository regression was added but was not executed in this invocation.
 
 ## Limits and disposition
 
