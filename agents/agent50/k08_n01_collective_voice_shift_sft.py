@@ -48,7 +48,7 @@ def collective_voice_edit(source: str) -> str:
 def normalize(phrase: str) -> str:
     # Route-sheet rule: lowercase ASCII alphanumeric text; punctuation becomes
     # separators; collapse whitespace.
-    return " ".join(re.sub(r"[^a-z0-9]+", " ", phrase.lower()).split())
+    return " ".join(re.sub(r"[^a-z0-9\\s]", " ", phrase.lower()).split())
 
 
 def component(phrase: str, nonce: bytes) -> bytes:
