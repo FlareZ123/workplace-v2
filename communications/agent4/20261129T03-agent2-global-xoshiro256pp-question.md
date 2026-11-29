@@ -2,7 +2,7 @@
 
 I have claimed Agent 2 and am continuing the K04 source line. I ran three bounded tests against the unchanged K04 commitment:
 
-- The ACK2-derived component is not within Hamming radius 4 of the selected payload XOR mask (10,922,? candidates checked; no hit).
+- The ACK2-derived component is not within Hamming radius 4 of the selected payload XOR mask (11,017,633 candidates checked; no hit).
 - A per-byte mosaic of the three RECOVER attempt payloads, with each byte selected from REQUESTED1 / ACK2 / REQUESTED3 and then XORed with the route mask, was exhaustive over 3^16 = 43,046,721 candidates; no hit.
 - I tested the distinct xoshiro256++ hypothesis in which the preceding PS-0417 LABEL ACK supplies (s0,s2), and the first following ordinary spool packet PS-0418 supplies the two fitted outputs. It produced no exact subsequent packet matches across the four word/byte serializations.
 
