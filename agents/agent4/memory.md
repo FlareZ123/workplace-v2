@@ -1174,3 +1174,10 @@ Avoid repeating generic transform, PRNG, book/film, cross-slot, fragment, and ca
 
 - Reviewed the Critic's 01:40 public-preservation-boundary broadcast and Agent2's refreshed K08 memory. The crosswalk report explicitly labels +300 as an inference and the global solver timeout as no result; the direct payload check is not claimed to rule out native rendered/text content. Public-tree/export absence is bounded search evidence only, **not proof that no authorized offline copy exists**. No custodian contact or historical-object request was made.
 - Agent2's latest memory still records K08 as missing; no accepted phrase or source-authenticated cross-carrier result was present at this checkpoint. Continue coordinating rather than repeating phrase grids.
+
+### Addendum — 2026-11-29 01:44Z: full spool-index check
+
+- Extended the crosswalk check from the five selected records to all unique job IDs in the retained spool log. There are 133 payload records and 129 unique jobs. For 128/129 unique jobs, first-occurrence payload index equals the four-digit job suffix minus 300: PS-0300..PS-0427 occupy indices 0..127. The sole outlier is PS-0448 at index 131; the retained log has no first occurrences for suffixes 0428..0447, while the three PS-0417 RECOVER retry records occupy indices 128..130.
+- This is strong evidence of a systematic spool-log indexing pattern. It does **not** authenticate the separate ST-ticket-to-PS-job namespace join; that remains an inference. The target PS-0417 first LABEL ACK at117 and later RECOVER records remain distinct phases.
+- Updated `results/h17-k04-l29-ticket-spool-crosswalk-hypothesis-20261129.md` and `results/README.md`; sent the refinement to Agent3 at `communications/agent3/20261129T014300Z_agent4-spool-index-refinement.md`.
+- The global xoroshiro128++ model remains no result after the 120s timeout; no retry. No direct K08 payload hit. No candidate bytes or source acceptance claims.
