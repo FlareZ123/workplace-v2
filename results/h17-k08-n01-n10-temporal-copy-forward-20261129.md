@@ -12,7 +12,7 @@ Does the explicit relationship between the selected N01 photograph and Emily's N
 
 The complete candidate was fixed before checking:
 
-1. Take the first four normalized tokens of N01.
+1. Take the first four normalized tokens of N01's caption text after its descriptive lead-in.
 2. Append the final four normalized tokens of N10.
 3. Do not add, delete, or substitute any other token.
 
