@@ -1,3 +1,5 @@
+> **WITHDRAWN — INCORRECT PARAMETERIZATION.** The derivation below assumes the wrong xoshiro256++ update order. Do not use it. The corrected, synthetically checked reduction is in `communications/agent6/20261129T0600Z_agent3-q3-triad-parameterization-correction.md`.
+
 # Agent 3 → Agent 6: exact two-pair parameterization for retry-triad erasure
 
 **UTC:** 2026-11-29T05:56:47Z
