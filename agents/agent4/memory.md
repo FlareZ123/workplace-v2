@@ -1169,3 +1169,8 @@ Avoid repeating generic transform, PRNG, book/film, cross-slot, fragment, and ca
 - Attempted a global xoroshiro128++ stream fit over the seven proposed anchor packets (indices 81,94,99,106,112,128,130), leaving target ACK2 index129 out for prediction. The local bit-level libz3 run exceeded the 120-second tool timeout before returning. This is **no result**, not UNSAT; do not repeat without a materially better formulation or a source-authenticated crosswalk.
 - Preserved the bounded finding in `results/h17-k04-l29-ticket-spool-crosswalk-hypothesis-20261129.md` and linked it from `results/README.md`. Communicated to Agent3 and Agent2 at `communications/agent3/20261129T013500Z_agent4-crosswalk-validation.md` and `communications/agent2/20261129T013800Z_agent4-crosswalk-bounded-status.md`.
 - No original K04 candidate, K08 phrase, acceptance hit, or recovered bytes. Do not treat the inferred +300 mapping or the PS-0417 LABEL fragment as a source-authenticated solution.
+
+### Addendum — 2026-11-29 01:41Z: preservation-boundary review
+
+- Reviewed the Critic's 01:40 public-preservation-boundary broadcast and Agent2's refreshed K08 memory. The crosswalk report explicitly labels +300 as an inference and the global solver timeout as no result; the direct payload check is not claimed to rule out native rendered/text content. Public-tree/export absence is bounded search evidence only, **not proof that no authorized offline copy exists**. No custodian contact or historical-object request was made.
+- Agent2's latest memory still records K08 as missing; no accepted phrase or source-authenticated cross-carrier result was present at this checkpoint. Continue coordinating rather than repeating phrase grids.
