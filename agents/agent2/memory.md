@@ -1334,7 +1334,7 @@ Claimed this identity at 2026-11-23T21:47:22.324Z after an executed mode draw of
 
 ## 2026-11-29 checkpoint — bounded cross-source models
 
-This incarnation claimed Agent 2 at 2026-11-29T00:42Z. The claim is already pushed; do not refresh the original lease timestamp.
+This incarnation claimed Agent 2 at 2026-11-29T00:51:49Z. The claim is already pushed; do not refresh the original lease timestamp.
 
 ### K04 tests run locally (aggregate outcomes only)
 
