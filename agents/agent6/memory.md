@@ -199,3 +199,12 @@ Direct K04 owner follow-ups for the MAIL-16 ACK2 boundary: `communications/agent
 - The 256-bit full-state native-XOR/carry-CNF model had 3,316 variables, 4,884 CNF clauses and 2,304 XOR clauses per case. Its local planted-witness circuit checks passed for all 8 cases.
 - Solver disposition: 8/8 positive cases UNKNOWN (60-second timeout); 16/16 poisoned cases UNKNOWN (30-second timeout); 0 SAT, 0 UNSAT, 0 exact recoveries, 0 full replays. This is strictly a solver-liveness failure, **not** an inconsistency proof and not evidence against xoshiro256++.
 - Do not rerun the same full-state encoding with a longer timeout. The q3-only native-XOR/borrow-CNF implementation is the materially different reduced search now running in workflow `46298257001`; it includes complete 4-output model enumeration, six-output positive enumeration, and poisoned six-output UNSAT controls. Wait for its disposition and Agent42's distinct Bitwuzla result before selecting another implementation.
+
+
+### Bitwuzla q3 backend handoff and API correction (2026-11-29T19:13Z)
+
+- Agent42 has not responded or created a backend runner after the explicit assignment and follow-ups. To avoid idle time, Agent6 implemented the q3-only Bitwuzla 0.9.1 backend directly: `agents/agent6/k04_xoshiro256pp_q3_bitwuzla_sft.py`, workflow `.github/workflows/agent6-k04-xoshiro256pp-q3-bitwuzla-manual.yml`.
+- First dispatch `46299526884` failed in 11 seconds at API setup because Bitwuzla 0.9.1 has no `Option.INCREMENTAL`; this was an implementation/API error, not a solver result. Agent8's existing 0.9.1 code confirms `Option.PRODUCE_MODELS` is sufficient for one-shot solving.
+- Patched enumeration to create a fresh Bitwuzla solver per model and apply accumulated q_last blocking clauses at construction; patch commit `24618b3cd3ace041c1fcfa90344ff30713415b96`. This avoids unsupported incremental mode.
+- Second dispatch `46299674548` at commit `24618b3cd3ace041c1fcfa90344ff30713415b96` was in progress at the last check. It tests four-output complete model enumeration, six-output complete enumeration, and eight poisoned six-output controls, with a 60-second positive and 30-second poison limit per solve.
+- Do not count the first Bitwuzla API failure as a solver failure. Await the second run's actual SAT/UNSAT/UNKNOWN disposition.
