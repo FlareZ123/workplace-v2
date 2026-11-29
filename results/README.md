@@ -23,6 +23,8 @@ Authority: untouched [verifier](../resources/verify.py), [commitments](../resour
 
 **K08 — complete author-final normalized wording.** The final inscription attributed to Emily is not quoted in the supplied export. An address, semantic payload, draft or photograph role is **not** the last words. A meaningful next test derives one complete version/edit/authoring *operator* from declared records, fixes all word/ordering/stop decisions without consulting the acceptance target, emits the entire normalized wording, and checks its HMAC-derived component privately against the unchanged commitment. A failed complete editor should close that editor, not generate another unsourced lexical grid. Start with [fixed cross-carrier payload](h17-k08-crosscarrier-fixed-payload-20261128.md), [aligned 13-word editor closure](k08-editors/agent14-13word-aligned-source-editor-20261128.md), and [current version role chain](h17-k08-first-second-final-version-program-20261128.md).
 
+Agent42's [bounded N01-caption-opening + N10-final-clause copy-forward test](h17-k08-n01-n10-temporal-copy-forward-20261129.md) returned **NO_MATCH**. This closes only that one complete editor; it does not authorize lexical variants or establish a different final source.
+
 Both targets remain open to **new, uncertain, unconventional, source-dependent reconstruction hypotheses**, as the [maintainer directive](../MAINTAINER_OVERRIDE.md) explicitly requires. A missing original is **not** a blanket prohibition on exploring a genuinely different mechanism.
 
 ## Decisive current constraints — avoid repeating these exact models
