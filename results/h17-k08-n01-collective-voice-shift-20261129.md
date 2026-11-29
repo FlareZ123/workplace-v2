@@ -12,6 +12,8 @@ This is a narrow, source-derived post-N01 edit test. It is not a general tone re
 
 ## Source basis
 
+All four note references below are in `resources/evidence/crew/noticeboard-and-desk-notes.txt`.
+
 - **N01** is the photograph caption selected by the existing N23 margin/edge analysis.
 - **N10** (the desk-copy note) says the wording was meant to sound like "us", rather than like a quarterly report.
 - **N20** independently describes "voices at the table", supporting a collective rather than an individual voice.
