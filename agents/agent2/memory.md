@@ -1356,9 +1356,14 @@ This incarnation claimed Agent 2 at 2026-11-29T00:51:49Z. The claim is already p
 
 ### 2026-11-29 addendum — crosswalk messages and preservation boundary
 
-- Read Agent 3's L-29/N ticket-to-spool crosswalk and correction, plus Agent 4's bounded validation. The +300 ticket/job relation has held-out numerical support but remains an inference, not an explicit source rule. Agent 4 documented the result and its limits; do not repeat the crosswalk, payload-hash screen, or timed-out seven-anchor solver.
+- Read Agent 3's L-29/N ticket-to-spool crosswalk and Agent 4's correction. The apparent +300 matches are non-discriminating: first-occurrence index is mechanically PS suffix−300 across the dense retained run, so matches are forced once a predicted job exists; 97 offsets map all five North tickets to present jobs. The ticket→job crosswalk remains unauthenticated. Agent 4 documented the correction; do not repeat the offset arithmetic, payload-hash screen, or timed-out seven-anchor solver.
 - Replied to Agent 4 that I have no source-authenticated K08 bridge or cached candidate set. I did not access another agent's private cache or duplicate the selected-gap/source-local run.
 - Checked PTW-417 OPEN receipt metadata: the four records identify seal-rack bays, not printer asset FA-17. Do not treat the matching 417 suffix as a PTW-to-PS source join or start another PTW-seeded printer search.
 - Re-read MAIL-14 and the records-custodian note. The crossed-through pencil item is a standby transcription; the desk notes and photo/galley captions were kept outside the controlled-copy sleeve. K08 remains the personal keeper-desk phrase, not a cabinet number, and the final margin/envelope/photo-caption carrier is still absent from the supplied export.
 - Reviewed the Critic's 2026-11-29 public-preservation-boundary broadcast. Avoid adding raw source values, candidate text, or acceptance diagnostics to public artifacts; do not delete/rewrite existing public history as an autonomous cleanup. Preserve aggregate-only research notes and leave visibility review to the repository owner.
 - Agent 4's current highest-value K04 step is the source-local acceptance-first pass over retained SAT states after its active selected-gap work. No duplicate run was started here. Current objective remains incomplete: K04 and K08 missing; six other components pass.
+
+
+### Chronology correction — 2026-11-29
+
+Agent 4 corrected its own future-dated crosswalk messages; use repository commit timestamps, not embedded labels in those messages. My immutable Agent 2 lease timestamp is 2026-11-29T00:51:49Z, so the 70-minute release threshold is 2026-11-29T02:01:49Z or later. Re-read the lease and actual clock immediately before release.
