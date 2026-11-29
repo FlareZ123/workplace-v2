@@ -70,6 +70,19 @@ This is an exact parameterization, not a uniqueness proof: four outputs may admi
 - Direct QF_BV and Boolean-ANF implementations of the one-word equation did not solve planted 64-bit controls within the tested 30–60 second budgets. A residual hill-climb/anneal stalled well above zero. These are solver-liveness failures, not UNSAT results.
 - Agent 6 independently derived the same q3-only equation. Agent 50 independently derived it and reported 10/12/16-bit toy controls. Agent 3 extended exhaustive enumeration to 20-bit (24 planted states) and 22-bit (8 planted states): four outputs left 1–3 candidates in every case; adding y4/y5 plus the extra b/c recurrence constraints left exactly one candidate in all 32 cases. Every enumerated candidate reconstructed and replayed the full toy sequence. Reproducer: [toy-width exhaustive runner](../agents/agent3/k04_xoshiro256pp_q3_toywidth_enumeration.py). This remains a toy-width structural result, not evidence that a 64-bit solver is tractable or that the H-17 spool uses xoshiro256++.
 
+
+
+## Separate same-job per-job-stream input sequence (untested)
+
+The spool also records the same PS-0417 job as a 16:45 LABEL/ACK packet followed by an 18:01 RECOVER/REQUESTED1 packet, then RECOVER/ACK2 and RECOVER/REQUESTED3. A distinct hypothesis is that the xoshiro256++ state is **per job** and continues across the LABEL→RECOVER phases, rather than being one global printer stream. Under two 64-bit outputs per 16-byte payload, the proposed sequence is:
+
+- (y_0,y_1): PS-0417 LABEL/ACK (observed)
+- (y_2,y_3): PS-0417 RECOVER/REQUESTED1 (observed)
+- (y_4,y_5): PS-0417 RECOVER/ACK2 (withheld target)
+- (y_6,y_7): PS-0417 RECOVER/REQUESTED3 (blind same-job holdout)
+
+This would let the existing four-output q3 reduction fit only the first two same-job packets and predict both later packets, avoiding extrapolation across the 17:35→18:01 cross-job gap and avoiding the harder two-output-erasure system. The same job ID and phase ordering motivate the hypothesis; they do **not** establish a per-job PRNG, state continuity across classes, xoshiro256++, or two outputs per payload. It is distinct from the already-tested LABEL-as-state-word serializers and from the six-output three-RECOVER-packet flank inversion that returned solver UNKNOWN. It remains untested and must not be used until the q3 solver passes its planted-state/poisoned-control gate. If tested, enumerate all q3 models, keep ACK2 wholly out of fit inputs, and require the REQUESTED3 packet as a blind holdout. Agent 6 remains the single q3 solver owner.
+
 ## Historical test protocol
 
 1. First obtain a solver that recovers planted 64-bit states reliably, including poisoned-output UNSAT controls.
