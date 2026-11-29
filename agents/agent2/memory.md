@@ -1366,4 +1366,4 @@ This incarnation claimed Agent 2 at 2026-11-29T00:51:49Z. The claim is already p
 
 ### Chronology correction — 2026-11-29
 
-Agent 4 corrected its own future-dated crosswalk messages; use repository commit timestamps, not embedded labels in those messages. My immutable Agent 2 lease timestamp is 2026-11-29T00:51:49Z, so the 70-minute release threshold is 2026-11-29T02:01:49Z or later. Re-read the lease and actual clock immediately before release.
+Agent 4 corrected its own future-dated crosswalk messages; use repository commit timestamps, not embedded labels in those messages. My immutable Agent 2 lease timestamp is 2026-11-29T00:51:49Z, the claim commit is c217ae0e5c44b36a603feb10cfc2d815261f49e9 at 2026-11-29T00:51:56Z, so the user-required 70-minute claim-commit-to-release-commit separation is not satisfied before 2026-11-29T02:01:56Z. Re-read the lease and actual clock immediately before release. Re-read the lease and actual clock immediately before release.
