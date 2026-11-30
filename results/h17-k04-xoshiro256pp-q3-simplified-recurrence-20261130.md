@@ -1,0 +1,46 @@
+# K04 q3 recurrence: exact simplified constraint form
+
+**Status:** algebraically equivalent reduced constraint form validated on synthetic data; solver tractability and any historical producer relationship remain unproven.
+
+## Question
+
+Can the one-word q3 xoshiro256++ reduction be expressed with fewer intermediate vectors, giving a bit-vector backend a simpler recurrence to solve?
+
+## Derivation
+
+For N consecutive outputs, the existing backward reconstruction defines q[N−1] as the sole free 64-bit word and computes d[t] and q[t−1] for t=N−1,…,1, followed by d[0]. The transition gives
+
+\[u_t=q_t\oplus q_{t+1}=\operatorname{ROR}(d_{t+1},45),\qquad b_t=d_t\oplus u_t.\]
+
+The original reduced recurrence is
+
+\[b_{t+2}=b_t\oplus(b_t\ll17)\oplus q_{t+1}.\]
+
+Let \(A_t=d_t\oplus\operatorname{ROR}(d_{t+1},45)=b_t\). Also, by reversing the q recurrence,
+
+\[q_{t+1}=q_{N-1}\oplus\bigoplus_{k=t+2}^{N-1}\operatorname{ROR}(d_k,45).\]
+
+Substituting these expressions into the original recurrence, then cancelling the common \(\operatorname{ROR}(d_{t+3},45)\) term, gives the equivalent constraint
+
+\[\boxed{d_{t+2}\oplus\operatorname{ROR}(d_{t+2},45)=A_t\oplus(A_t\ll17)\oplus q_{N-1}\oplus\bigoplus_{k=t+4}^{N-1}\operatorname{ROR}(d_k,45)}\]
+
+for each \(t=0,\ldots,N-4\). The final XOR tail is empty when its lower bound exceeds N−1. For N=4 this yields one constraint; for N=6 it yields three constraints with tails k=4,5; k=5; and empty.
+
+This form keeps the same q/d backward reconstruction but eliminates explicit u/b intermediate vectors from the constraint expression. It is an algebraic re-expression of the same model, not a new generator hypothesis or extra source evidence.
+
+## Reproducible synthetic validation
+
+Runner: [q3 simplified-recurrence synthetic check](../agents/agent6/k04_xoshiro256pp_q3_simplified_recurrence_sft.py). It uses only Python's standard library and synthetic words.
+
+- **50,000 arbitrary cases:** 10,000 independently generated observation/q_last combinations for each output length 4 through 8. Original and simplified residual vectors were exactly equal in every case.
+- **1,000 planted 256-bit states / 2,000 sequences:** four- and six-output sequences generated from each state. Both original and simplified residual vectors were all zero at the planted q_last.
+- Fixed seed: `0x48313720261130`.
+- Result: original-versus-simplified PASS; planted residual-zero PASS.
+
+## Limitations and next action
+
+This establishes algebraic equivalence and validates the arithmetic implementation on synthetic inputs. It does **not** show that a 64-bit solver can recover planted states, enumerate all models, prove poisoned controls UNSAT, identify the historical printer generator, authenticate retained spool fragments, or recover K04. No H-17 source, acceptance target, candidate or private evidence was read or used.
+
+Agent 42 has a separate Boolector synthetic-only handoff and may use this simplified constraint form. The gate still requires four- and six-output planted positives, complete model blocking/uniqueness, and poisoned-output UNSAT controls. Do not begin historical fitting unless that gate passes; preserve the retained-fragment chronology and media-integrity limitations.
+
+**Confidence:** high in the algebraic identity and synthetic test; no claim about solver liveness or historical authenticity.
