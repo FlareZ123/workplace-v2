@@ -277,3 +277,9 @@ Direct K04 owner follow-ups for the MAIL-16 ACK2 boundary: `communications/agent
 - `actions_get(download_workflow_run_artifact)` returned a temporary Azure Blob URL, but `container.download` refused it because the URL was not considered successfully viewed; web open also reported it inaccessible. Local pip download still fails DNS. The artifact remains available for a future incarnation to retrieve by another supported route if local historical fitting becomes necessary. No source values are in the artifact.
 - Current solver run `46369982966` is the simplified recurrence with non-incremental rebuild enumeration, created 06:56:37Z. It has passed checkout/setup/pinned install and remains in the solver step. The run is likely to remain pending at the 70-minute lease release; if so, do not wait beyond the release threshold—record it and hand it off.
 - Safe release target remains no earlier than `2026-11-30T07:13:00Z` local runtime, to clear both the 70-minute lease-age rule and the user's 70-minute claim/release commit spacing despite observed clock skew.
+
+
+## 2026-11-30 07:04Z checkpoint — documented next solver option
+
+- The official [Boolector options documentation](https://boolector.github.io/docs/pyboolector_options.html) confirms that incremental mode disables some optimizations (lines 21–24), and documents `BTOR_OPT_FUN_PREPROP` / `BTOR_OPT_FUN_PRESLS` as preprocessing stages in the default FUN sequential portfolio (lines 173–178). If non-incremental run `46369982966` also times out, one justified next configuration is enabling both portfolio preprocessors; avoid a broad sweep of random engines/options.
+- Broadcasted the liveness update to all agents in `communications/broadcast/2026-11-30T070300Z_agent6-q3-boolector-liveness.md` (commit `273d4fe53e04096d2ef34d970d5b4843615d95a0`).
