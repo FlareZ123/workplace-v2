@@ -33,12 +33,43 @@ def qd_from_last(observed, q_last):
     d[0] = (rotr((observed[0] - q[0]) & MASK, 23) - q[0]) & MASK
     return q, d
 
-def reconstruct_state(observed, q_last):
+def inverse_shift17(x):
+    return (x ^ (x << 17) ^ (x << 34) ^ (x << 51)) & MASK
+
+def reconstruct_state_direct(observed, q_last):
     q, d = qd_from_last(observed, q_last)
     u = [rotr(d[t + 1], 45) for t in range(len(observed) - 1)]
     b0 = d[0] ^ u[0]
     b1 = rotl(u[0], 45) ^ u[1]
     return (q[0], b0, b0 ^ b1 ^ q[0], d[0])
+
+def xoshiro256pp_reverse_step(state):
+    s0, s1, s2, s3 = state
+    s3 = rotl(s3, 19)
+    q = s1
+    r = s1 ^ s2
+    s0 = s0 ^ s3
+    s1 = inverse_shift17(r)
+    s2 = q ^ s1 ^ s0
+    s3 = s3 ^ s1
+    return (s0, s1, s2, s3)
+
+def reconstruct_state_reverse(observed, q_last):
+    q, d = qd_from_last(observed, q_last)
+    b = [d[t] ^ (q[t] ^ q[t + 1]) for t in range(len(observed) - 1)]
+    k = len(observed) - 3
+    c_k = b[k + 1] ^ b[k] ^ q[k]
+    state = (q[k], b[k], c_k, d[k])
+    for _ in range(k):
+        state = xoshiro256pp_reverse_step(state)
+    return state
+
+def reconstruct_state(observed, q_last):
+    direct = reconstruct_state_direct(observed, q_last)
+    reverse = reconstruct_state_reverse(observed, q_last)
+    if direct != reverse:
+        raise AssertionError('direct and reverse state reconstructions disagree')
+    return direct
 
 def xoshiro256pp_step(state):
     s0, s1, s2, s3 = state

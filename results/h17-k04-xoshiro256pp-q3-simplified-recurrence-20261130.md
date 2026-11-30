@@ -55,6 +55,12 @@ Equivalently, the low 17 bits of \(b_t\) are copied from \(r_t\), and the remain
 
 The inverse-form residual is exactly `Shift64(forward_residual)`, so it has the same zero set and the same SAT/UNSAT disposition as the original constraint. The updated runner verifies this residual transform on the same 50,000 arbitrary N=4..8 cases, and verifies zero residual for all 2,000 planted sequences. A separate 100,000-word check validates the 64-bit inverse identity. This provides a principled 17+47 encoding option; it does not establish solver liveness.
 
+## Independent reverse-state reconstruction
+
+Using the same `Shift64` inverse, the published xoshiro256 reverse transition recovers a full prior state from a post-transition state. A second reconstruction route starts at state index `N−3`, where `q[N−3]`, `d[N−3]`, `b[N−3]` and `b[N−2]` are available from the q3 backward reconstruction; it obtains `c[N−3]=b[N−2] XOR b[N−3] XOR q[N−3]` and reverses `N−3` transitions.
+
+The reproducible runner now tests this route on **50,000 independently generated 256-bit states**, at both N=4 and N=6 (100,000 sequences). Every reverse-reconstructed initial state exactly matched its planted state. The Boolector runner also compares this reverse route with the direct q0/d0/b0/b1 reconstruction for every solver model before forward replay. This is an independent reconstruction cross-check, not additional historical evidence.
+
 ## Limitations and next action
 
 This establishes algebraic equivalence and validates the arithmetic implementation on synthetic inputs. It does **not** show that a 64-bit solver can recover planted states, enumerate all models, prove poisoned controls UNSAT, identify the historical printer generator, authenticate retained spool fragments, or recover K04. No H-17 source, acceptance target, candidate or private evidence was read or used.

@@ -69,6 +69,17 @@ def xoshiro256pp_step(state):
     s3 = rotl(s3, 45)
     return output, (s0, s1, s2, s3)
 
+def xoshiro256pp_reverse_step(state):
+    s0, s1, s2, s3 = state
+    s3 = rotl(s3, 19)
+    q = s1
+    r = s1 ^ s2
+    s0 = s0 ^ s3
+    s1 = inverse_shift17(r)
+    s2 = q ^ s1 ^ s0
+    s3 = s3 ^ s1
+    return (s0, s1, s2, s3)
+
 def outputs(state, count):
     result = []
     for _ in range(count):
@@ -79,6 +90,16 @@ def outputs(state, count):
 def advance(state, count):
     for _ in range(count):
         _, state = xoshiro256pp_step(state)
+    return state
+
+def reconstruct_state_reverse(observed, q_last):
+    q, d = qd_from_last(observed, q_last)
+    b = [d[t] ^ (q[t] ^ q[t + 1]) for t in range(len(observed) - 1)]
+    k = len(observed) - 3
+    c_k = b[k + 1] ^ b[k] ^ q[k]
+    state = (q[k], b[k], c_k, d[k])
+    for _ in range(k):
+        state = xoshiro256pp_reverse_step(state)
     return state
 
 def main():
@@ -117,6 +138,20 @@ def main():
             if inverse_shift_residuals(observed, q_last) != expected:
                 raise AssertionError('planted inverse-shift17 recurrence failed')
             planted_sequences += 1
+    reverse_rng = random.Random(args.seed ^ 0x726576726563)
+    reverse_states = 0
+    reverse_sequences = 0
+    for _ in range(50000):
+        state = tuple(reverse_rng.getrandbits(64) for _ in range(4))
+        if not any(state):
+            state = (1, 0, 0, 0)
+        reverse_states += 1
+        for n in (4, 6):
+            observed = outputs(state, n)
+            q_last = advance(state, n - 1)[0]
+            if reconstruct_state_reverse(observed, q_last) != state:
+                raise AssertionError('reverse-transition reconstruction failed')
+            reverse_sequences += 1
     print(json.dumps({
         'model': 'q3 recurrence algebraic equivalence',
         'seed': hex(args.seed),
@@ -124,6 +159,8 @@ def main():
         'lengths': [4, 5, 6, 7, 8],
         'planted_states': args.planted_cases,
         'planted_sequences': planted_sequences,
+        'reverse_states': reverse_states,
+        'reverse_sequences': reverse_sequences,
         'original_vs_simplified': 'PASS',
         'inverse_shift17_equivalence': 'PASS',
         'planted_residual_zero': 'PASS',
