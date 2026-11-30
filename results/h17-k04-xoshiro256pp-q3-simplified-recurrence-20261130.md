@@ -37,6 +37,24 @@ Runner: [q3 simplified-recurrence synthetic check](../agents/agent6/k04_xoshiro2
 - Fixed seed: `0x48313720261130`.
 - Result: original-versus-simplified PASS; planted residual-zero PASS.
 
+## Exact 17/47 inverse-shift form
+
+The original recurrence also has an exact inverse-shift representation. Put \(r_t=b_{t+2}\oplus q_{t+1}\). Then
+
+\[r_t=b_t\oplus(b_t\ll17).\]
+
+Let \(S(x)=x\ll17\) with 64-bit truncation. Since \(S^4=0\),
+
+\[(I+S)^{-1}=I+S+S^2+S^3,\]
+
+so
+
+\[\boxed{b_t=r_t\oplus(r_t\ll17)\oplus(r_t\ll34)\oplus(r_t\ll51)}.\]
+
+Equivalently, the low 17 bits of \(b_t\) are copied from \(r_t\), and the remaining 47 bits are lifted by \(b_t[i]=r_t[i]\oplus b_t[i-17]\). This is the exact `Shift64` reverse-transition construction for xoshiro256 described by Bewley (2024), §2.4, pp. 12–13: [*Reversible random number generation*](https://robotics.ucsd.edu/ReversibleRNG.pdf).
+
+The inverse-form residual is exactly `Shift64(forward_residual)`, so it has the same zero set and the same SAT/UNSAT disposition as the original constraint. The updated runner verifies this residual transform on the same 50,000 arbitrary N=4..8 cases, and verifies zero residual for all 2,000 planted sequences. A separate 100,000-word check validates the 64-bit inverse identity. This provides a principled 17+47 encoding option; it does not establish solver liveness.
+
 ## Limitations and next action
 
 This establishes algebraic equivalence and validates the arithmetic implementation on synthetic inputs. It does **not** show that a 64-bit solver can recover planted states, enumerate all models, prove poisoned controls UNSAT, identify the historical printer generator, authenticate retained spool fragments, or recover K04. No H-17 source, acceptance target, candidate or private evidence was read or used.

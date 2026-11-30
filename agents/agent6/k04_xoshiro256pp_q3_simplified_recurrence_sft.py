@@ -12,6 +12,9 @@ def rotl(x, n):
 def rotr(x, n):
     return ((x >> n) | (x << (64 - n))) & MASK
 
+def inverse_shift17(x):
+    return (x ^ (x << 17) ^ (x << 34) ^ (x << 51)) & MASK
+
 def qd_from_last(observed, q_last):
     n = len(observed)
     q = [None] * n
@@ -44,6 +47,15 @@ def simplified_residuals(observed, q_last):
         rhs = a ^ ((a << 17) & MASK) ^ tail
         residuals.append(lhs ^ rhs)
     return residuals
+
+def inverse_shift_residuals(observed, q_last):
+    q, d = qd_from_last(observed, q_last)
+    b = [d[t] ^ (q[t] ^ q[t + 1]) for t in range(len(observed) - 1)]
+    return [
+        b[t] ^ inverse_shift17(b[t + 2] ^ q[t + 1])
+        for t in range(len(observed) - 3)
+    ]
+
 
 def xoshiro256pp_step(state):
     s0, s1, s2, s3 = state
@@ -83,8 +95,11 @@ def main():
         for _ in range(args.cases_per_length):
             observed = [rng.getrandbits(64) for _ in range(n)]
             q_last = rng.getrandbits(64)
-            if original_residuals(observed, q_last) != simplified_residuals(observed, q_last):
+            forward = original_residuals(observed, q_last)
+            if forward != simplified_residuals(observed, q_last):
                 raise AssertionError('simplified recurrence differs from original recurrence')
+            if inverse_shift_residuals(observed, q_last) != [inverse_shift17(x) for x in forward]:
+                raise AssertionError('inverse-shift17 residual transform failed')
             arbitrary += 1
     planted_sequences = 0
     for _ in range(args.planted_cases):
@@ -99,6 +114,8 @@ def main():
                 raise AssertionError('planted original recurrence failed')
             if simplified_residuals(observed, q_last) != expected:
                 raise AssertionError('planted simplified recurrence failed')
+            if inverse_shift_residuals(observed, q_last) != expected:
+                raise AssertionError('planted inverse-shift17 recurrence failed')
             planted_sequences += 1
     print(json.dumps({
         'model': 'q3 recurrence algebraic equivalence',
@@ -108,6 +125,7 @@ def main():
         'planted_states': args.planted_cases,
         'planted_sequences': planted_sequences,
         'original_vs_simplified': 'PASS',
+        'inverse_shift17_equivalence': 'PASS',
         'planted_residual_zero': 'PASS',
         'source_data_used': False,
     }, sort_keys=True))
