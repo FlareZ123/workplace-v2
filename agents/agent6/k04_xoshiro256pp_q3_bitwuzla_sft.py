@@ -47,6 +47,30 @@ def advance(state, count):
     return state
 
 
+def reconstruct_initial_state(q0, d0, b0, b1):
+    """Reconstruct all four original words from the reduced q3 model."""
+    return (q0, b0, b0 ^ b1 ^ q0, d0)
+
+
+def reconstruct_state_from_q_last(observed, q_last):
+    """Independent arithmetic reconstruction used by the synthetic gate."""
+    count = len(observed)
+    if count < 3:
+        raise ValueError("at least three consecutive outputs are required")
+    q = [None] * count
+    d = [None] * count
+    u = [None] * (count - 1)
+    q[-1] = q_last & MASK
+    for t in range(count - 1, 0, -1):
+        d[t] = (rotr((observed[t] - q[t]) & MASK, 23) - q[t]) & MASK
+        u[t - 1] = rotr(d[t], 45)
+        q[t - 1] = q[t] ^ u[t - 1]
+    d[0] = (rotr((observed[0] - q[0]) & MASK, 23) - q[0]) & MASK
+    b0 = d[0] ^ u[0]
+    b1 = rotl(u[0], 45) ^ u[1]
+    return reconstruct_initial_state(q[0], d[0], b0, b1)
+
+
 def q3_witness_valid(observed, q_last):
     count = len(observed)
     q = [None] * count
@@ -140,7 +164,7 @@ class Q3Model:
         d0 = self.value(solver, self.d[0])
         b0 = self.value(solver, self.b[0])
         b1 = self.value(solver, self.b[1])
-        return (q0, b0, b0 ^ b1 ^ q0)
+        return reconstruct_initial_state(q0, d0, b0, b1)
 
 
 def result_name(result):
@@ -212,6 +236,10 @@ def main():
             planted = (1, 0, 0, 0)
         four = outputs(planted, 4)
         six = outputs(planted, 6)
+        if reconstruct_state_from_q_last(four, advance(planted, 3)[0]) != planted:
+            raise AssertionError("four-output q3 reconstruction failed synthetic state check")
+        if reconstruct_state_from_q_last(six, advance(planted, 5)[0]) != planted:
+            raise AssertionError("six-output q3 reconstruction failed synthetic state check")
         four_rows.append(enumerate_positive(
             planted, four, args.positive_timeout, args.max_models
         ))
