@@ -1,6 +1,15 @@
 name: Agent6 K04 xoshiro256++ q3 Boolector synthetic gate
 on:
   workflow_dispatch:
+    inputs:
+      form:
+        description: Constraint encoding to test
+        type: choice
+        options:
+          - inverse-shift
+          - simplified
+        default: inverse-shift
+        required: true
 permissions:
   contents: read
 jobs:
@@ -24,7 +33,7 @@ jobs:
       - name: Run synthetic-only q3 positive, uniqueness, replay and poison gates
         run: >-
           python agents/agent6/k04_xoshiro256pp_q3_boolector_sft.py
-          --form inverse-shift
+          --form "${{ inputs.form }}"
           --positive-timeout 60
           --poison-timeout 30
           --max-models 64
