@@ -95,10 +95,11 @@ def advance(state, count):
         _, state = xoshiro256pp_step(state)
     return state
 
-def build_solver(observed, form):
-    # Environment variables must be set before importing/constructing Boolector.
+def build_solver(observed, form, blocked_values=()):
+    # Keep model generation on, but leave incremental mode disabled: Boolector
+    # documents that incremental mode disables some optimization techniques.
     os.environ['BTORMODELGEN'] = '1'
-    os.environ['BTORINCREMENTAL'] = '1'
+    os.environ.pop('BTORINCREMENTAL', None)
     import pyboolector
     bt = pyboolector.Boolector()
     sort = bt.BitVecSort(64)
@@ -128,6 +129,8 @@ def build_solver(observed, form):
             bt.Assert(lhs == rhs)
     else:
         raise ValueError('unsupported recurrence form')
+    for value in blocked_values:
+        bt.Assert(q[-1] != bt.Const(value, 64))
     return pyboolector, bt, q[-1]
 
 def status_name(pyboolector, bt, status):
@@ -138,16 +141,21 @@ def status_name(pyboolector, bt, status):
     return 'UNKNOWN'
 
 def solve_worker(payload):
-    pyboolector, bt, q_last = build_solver(payload['observed'], payload['form'])
+    observed = payload['observed']
+    form = payload['form']
     if payload['kind'] == 'poison':
+        pyboolector, bt, _ = build_solver(observed, form)
         status = bt.Sat()
         return {'status': status_name(pyboolector, bt, status), 'model_count': int(status == bt.SAT)}
-    observed = payload['observed']
     planted = payload['planted']
     max_models = payload['max_models']
-    model_count = 0
+    blocked_values = []
     planted_found = False
-    while model_count < max_models:
+    model_count = 0
+    while True:
+        # Rebuild with all blocking clauses before Sat(), avoiding Boolector's
+        # incremental mode and retaining its non-incremental simplifications.
+        pyboolector, bt, q_last = build_solver(observed, form, blocked_values)
         status = bt.Sat()
         name = status_name(pyboolector, bt, status)
         if name != 'SAT':
@@ -157,6 +165,16 @@ def solve_worker(payload):
                 'planted_found': planted_found,
                 'all_replay': True,
                 'unique': model_count == 1,
+                'enumeration': 'non-incremental-rebuild',
+            }
+        if model_count >= max_models:
+            return {
+                'status': 'MODEL_LIMIT',
+                'model_count': model_count,
+                'planted_found': planted_found,
+                'all_replay': True,
+                'unique': False,
+                'enumeration': 'non-incremental-rebuild',
             }
         q_value = int(q_last.assignment, 2)
         state = reconstruct_state(observed, q_value)
@@ -165,19 +183,13 @@ def solve_worker(payload):
         if list(state) == planted:
             planted_found = True
         model_count += 1
-        bt.Assert(q_last != bt.Const(q_value, 64))
-    return {
-        'status': 'MODEL_LIMIT',
-        'model_count': model_count,
-        'planted_found': planted_found,
-        'all_replay': True,
-        'unique': model_count == 1,
-    }
+        blocked_values.append(q_value)
+        del bt, q_last
 
 def run_case(payload, timeout):
     env = os.environ.copy()
     env['BTORMODELGEN'] = '1'
-    env['BTORINCREMENTAL'] = '1'
+    env.pop('BTORINCREMENTAL', None)
     command = [sys.executable, os.path.abspath(__file__), '--worker']
     try:
         completed = subprocess.run(
