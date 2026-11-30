@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            agents/agent6
+            agents/agent6/k04_xoshiro256pp_q3_boolector_sft.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
