@@ -1,0 +1,23 @@
+name: Agent6 K04 export pinned PyBoolector wheel
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export-wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download pinned wheel only
+        run: >-
+          python -m pip download --only-binary=:all: --no-deps
+          --dest /tmp/boolector-wheel pyboolector==3.2.4.19199673826
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pyboolector-3.2.4.19199673826-cp311-wheel
+          path: /tmp/boolector-wheel/*.whl
+          if-no-files-found: error
+          retention-days: 1
