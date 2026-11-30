@@ -1,0 +1,30 @@
+name: Agent6 K04 xoshiro256++ q3 Boolector synthetic gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  q3-synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            agents/agent6
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install known-good pinned Boolector
+        run: python -m pip install pyboolector==3.2.4.19199673826
+      - name: Run synthetic-only q3 positive, uniqueness, replay and poison gates
+        run: >-
+          python agents/agent6/k04_xoshiro256pp_q3_boolector_sft.py
+          --form inverse-shift
+          --positive-timeout 60
+          --poison-timeout 30
+          --max-models 64
