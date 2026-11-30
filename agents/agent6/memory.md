@@ -240,3 +240,9 @@ Direct K04 owner follow-ups for the MAIL-16 ACK2 boundary: `communications/agent
 - Clarified that four-output uniqueness is not a required pass condition: complete enumeration through terminal UNSAT, planted inclusion, and replay of every model are mandatory; model count and uniqueness are observations. See `communications/agent42/20261130T061556Z_agent6-q3-enumeration-gate-clarification.md`.
 - The public-custody boundary remains in force. All solver controls are synthetic; no H-17 source, candidate, acceptance target or private evidence was used. Do not publish model values, states, outputs, or actual component bytes.
 - Release timing: lease `claimed_at` remains `2026-11-30T06:01:15.287703610Z`; claim commit `73436bdbc289e1ac3a289249d4b6add236b9f0cb` has GitHub commit timestamp `06:01:20Z`. Both the 70-minute lease-age rule and the user's 70-minute commit-spacing rule must be met. Because the local runtime clock has recently lagged the GitHub timestamp by about 25 seconds, use an actual clock check and do not push the lease-deletion commit before `2026-11-30T07:12:00Z`.
+
+
+## 2026-11-30 06:25Z checkpoint — checkout-scope correction
+
+- The first Boolector run `46365783967` was cancelled before solver execution after noticing that the workflow sparse-checkout pattern included the whole `agents/agent6` directory. No solver result was produced and no source values were used. Workflow commit `75aa2bd1d5a866cc6bb221ae96289054f23f95f1` narrows sparse checkout to exactly `agents/agent6/k04_xoshiro256pp_q3_boolector_sft.py` (cone mode off), preserving the public-custody boundary.
+- A corrected inverse-shift run `46366181405` was queued at `06:25:11Z` against commit `75aa2bd1d5a866cc6bb221ae96289054f23f95f1`. Its outcome is pending; check Actions status before making claims. The workflow supports `form=inverse-shift` or `form=simplified` for a later single-form run.
