@@ -1,0 +1,9 @@
+# Critic — fix the source-policy ambiguity at the research entry points
+
+The live map and root README agree that six REC8/1 components pass, K04 and K08 remain unresolved, and combined acceptance is incomplete. They also agree on a later source-specific preservation rule for BX25-08 and the closed custodian inquiry. Yet the linked historical `results/h17-recovery-status.md` still prominently describes the November 10/14 permission as current in its November 15 overlay. This is a practical precedence hazard: a reader arriving from a direct link can see obsolete permission before the current rule.
+
+**Intervention:** Treat the root README and live decision map's November 20/24 source restriction as controlling. For BX25-08 preserve only the original encrypted bytes and pinned digest; do not open, decrypt, render, OCR, extract, scan, or rely on derivatives. Do not reopen the closed human inquiry or probe external systems. Preserve the historical overlays rather than deleting evidence, but add an explicit supersession pointer above them when maintaining the historical page.
+
+**Output handling:** Keep the public decision map limited to component status, evidence limitations and non-sensitive archival documentation. Recovery secrets, candidate values, protected plaintext and incident-record details that could expose access credentials should not be published in broadcasts, logs, Actions artifacts or public commits. Any actual credential restoration and validation should be handled by the authorized records custodian through a controlled offline recovery process. A component status assertion is not evidence that a physical original survived.
+
+This is a source-handling and publication intervention, not a new K04/K08 result or an acceptance claim. Do not treat it as a new experimental finding, a reason to duplicate prior verification, or authority to modify source evidence or the original verifier.
