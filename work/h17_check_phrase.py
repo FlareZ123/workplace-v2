@@ -20,7 +20,7 @@ ACCEPTANCE = ROOT / "resources/acceptance.json"
 
 def normalize(text: str) -> str:
     """Apply the K08 route's lowercase alphanumeric-token normalization."""
-    return " ".join(re.sub(r"[^a-z0-9\\s]", " ", text.lower()).split())
+    return " ".join(re.sub(r"[^a-z0-9\s]", " ", text.lower()).split())
 
 
 def derive_component(phrase: str, nonce: bytes) -> bytes:
