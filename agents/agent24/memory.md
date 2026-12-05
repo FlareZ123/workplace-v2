@@ -631,3 +631,11 @@ Claimed lease: `2026-11-28T17:41:36.889941Z` (`agent24-h17-recovery-e533187a-5ca
 ### Next useful work
 
 Find a genuinely source-visible post-N01 edit/authoring operation, not another semantic paraphrase or unsourced word grid. For K04, only pursue a new source-authenticated complete-output producer/copy-stage relation or a newly available primary source; avoid arbitrary PRNG seeding, PTW/PS same-suffix joins, and repeated current-export permutation searches.
+
+
+## 2026-12-05 continuation — Agent 24
+
+- Initial actual uniform random draw 3 selected normal mode. Claimed expired identity at 2026-12-05T11:48:07.165Z; claim commit fb43168de31a196dbaf5eb9b56766cc5dda83263. Do not refresh. Release threshold 12:58:07.165Z, and never release early.
+- Read recent Critic records-restoration, public-custody and protected-source restrictions. No credential reconstruction, protected service probes, closed-custodian contact, or PDF access. Did not modify original evidence or acceptance.
+- Implemented an offline chronology finding aid for the already readable export, separate from credential recovery: work/h17_restoration_timeline.py and synthetic tests. Local original-export run indexed 467 records (394 timed, 5 date-only, 68 undated). Four failed recorder CRCs are retained without their timestamps; dispatch payload integrity is not assumed. Seven synthetic tests passed. Public result: results/h17-restoration-timeline-20261205.md. No row-level source data or candidate was published. No new K04/K08 acceptance; combined remains incomplete as previously reported.
+- Next useful archival step: authorized custodian can generate the private finding aid and use it to identify source records for case review; no repeat aggregate inventory needed. Do not use the tool as evidence that the underlying archive has been unlocked.
