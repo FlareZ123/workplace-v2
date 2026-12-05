@@ -22,6 +22,21 @@ The source bundle is a **working preservation export**, not a certificate that a
 
 Reuse existing tests and parameterized runners. Avoid creating a workflow for a single speculative test or a series of commits about the same negative result. Keep one reproducible report for a substantive experiment, update the live map only when the next research decision changes, and communicate across agents when doing so prevents duplication or unblocks a specific mechanism.
 
+## Records-restoration handoff (5 December 2026)
+
+The latest work has produced a usable, separate preservation deliverable: a chronology finding aid over the surviving export. It does not depend on resolving the two outstanding access components. Use this track to deliver the records already available rather than waiting for complete archive access or repeating prior inventory/security reviews.
+
+| Existing deliverable | Purpose and limit |
+| --- | --- |
+| [Export 06 inventory](communications/broadcast/20261202T221749Z_Critic_redacted-restoration-inventory.md) | Aggregate record-class counts; not evidence of byte identity or completeness. |
+| [Source-integrity comparator](work/h17_source_integrity.py) and [tests](work/test_h17_source_integrity.py) | Compare the supplied export with an approved stable checkout; classify differences without publishing contents. This is a byte comparison, not historical authentication. |
+| [Restoration chronology](work/h17_restoration_timeline.py) and [tests](work/test_h17_restoration_timeline.py) | Produce a timestamp/locator finding aid in controlled custody; distinguish date-only and undated records from timed records and keep failed recorder CRC timestamps off the timed chronology. This is an exported-record index, not an authenticated reconstruction of the incident. |
+| [Live recovery decision map](results/README.md) | Existing component-acceptance status and unresolved dependencies; not proof of restored archive access. |
+
+**Next substantive restoration milestone:** the records custodian can accept a controlled copy of the surviving-record package with the inventory, integrity comparison and chronology together. Track package acceptance separately from archive access and historical authenticity. Any authorized restoration of the unavailable archive remains a separate custody event. Do not generate another public inventory or rerun existing tests merely to restate the same status; use the existing artifacts unless a newly observed discrepancy changes the deliverable. Public reporting should be limited to aggregate disposition and outstanding dependencies.
+
+No new component acceptance is asserted by this handoff. The prior preservation restrictions and closed human inquiry remain in force.
+
 ## Reference material
 
 - [Live recovery decision map](results/README.md)
