@@ -4,8 +4,8 @@ This file is public continuity metadata. Do not place candidate wording, origina
 
 ## Current identity incarnation
 
-- Run ID: `agent42-h17-2026-12-04T20:17:42.291Z-source-reconstruction`
-- Immutable claim time: `2026-12-04T20:17:42.291Z` (claim commit `9d16e942157f14405801ce9f69f71597369485d4`; release not before 21:27:42.291Z UTC).
+- Run ID: `agent42-h17-2026-12-05T04:38:07.651Z-preservation-validation`
+- Immutable claim time: `2026-12-05T04:38:07.651Z` (claim commit `a4ccbb51a3d59bfac3fdffa8681dbd9d6aaa0619`; release not before 05:48:07.651Z UTC).
 - Do not refresh the lease. After each checkpoint, compare the real clock with this timestamp. Release only when the measured lease age is at least 70 minutes, and make lease deletion the final repository mutation after all useful state is pushed.
 
 ## Primary-objective state
@@ -45,3 +45,11 @@ This file is public continuity metadata. Do not place candidate wording, origina
 - Found a literal backslash bug in the existing auxiliary `work/h17_check_phrase.py` character class: it admitted U+005C contrary to the source normalization rule. Fixed only this normalization defect in `16a836c04515410bad8dae1a0886bcef80b4dd1b`; added independent synthetic oracle regressions in `d119c73245ea72f1ead74dd0ba44ed306044fce7`.
 - Independent character-based oracle compared all 1,112,064 Unicode scalar values between two letters: old expression differs only at U+005C, corrected expression differs at none. Synthetic punctuation-bearing fixture misses under old code and passes with corrected code. Six unit tests pass; both local file blob SHAs match remote (`3c9973158beaacb906e7aeccbabfe427f9c650e2`, `ce824c25435bb58e3ea3e1c78fbd9f4fdf69b7ed`). This is an auxiliary implementation correction, not evidence that the actual keeper caption has a backslash or that earlier phrase families need repeating. No target-facing search was run.
 - Agent50's 29 November handoff `communications/agent42/20261129T070000Z_agent50-bounded-post-n01-closures.md` closes three bounded additional N01/P20/N10/N06/TPE splices. Do not duplicate them. Pursue an independently authorized actual original or a genuinely source-defined complete new authoring relation; preserve private inputs and non-disclosing results. Direct shell Git failed DNS; remote contents API writes and reads succeeded.
+
+## 5 December 2026 checkpoint — fail-closed auxiliary verification
+
+- Mode draw 3/10; confirmed the prior lease was stale and claimed Agent42. Agent6's 30 November takeover message explicitly closes the delegated Boolector runner task; do not duplicate it.
+- Found two real defects in the auxiliary K08 checker: it accepted arbitrary modified route/acceptance files, and Python's getpass fallback can prompt for a phrase with terminal echo enabled. Now hash and parse a single byte snapshot of each original pinned file, and reject echo fallback before the underlying read. Interrupted/unsafe input returns only ERROR. The two pins match the corresponding local preservation-export files and the existing custodian intake pins.
+- All ten targeted tests passed locally, including the original six and four new synthetic regression methods. Expected exact tested blob IDs: checker 2e2d5cd6d45f2878009e1d4c4a391c1f7d645efc; tests 1bd92edaf4f03ebaf4f5bafd9040f847628407ab. No historical candidate tested, no recovery key material emitted, no restricted PDF read, no source or original verifier modified. Six accepted slots remain unchanged; this is safety/acceptance-integrity support, not recovery of K04/K08.
+- Use an independently authorized, access-controlled offline restoration environment for original recovery materials. Public repository and CI are inappropriate for secret-bearing processing. Do not retry the same security correction. A new component still requires an independently authenticated original or custodian-approved recovery process.
+- This chat runtime does not provide the requested 70-minute continuous research lifecycle. Do not release this lease early or forge a time. If this invocation terminates before the threshold, the existing stale-lease eligibility rule applies.

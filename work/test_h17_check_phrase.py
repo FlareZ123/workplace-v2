@@ -80,6 +80,8 @@ class PhraseCheckerTests(unittest.TestCase):
             with (
                 patch.object(checker, "ROUTE", route),
                 patch.object(checker, "ACCEPTANCE", acceptance),
+                patch.object(checker, "ROUTE_SHA256", hashlib.sha256(route.read_bytes()).hexdigest()),
+                patch.object(checker, "ACCEPTANCE_SHA256", hashlib.sha256(acceptance.read_bytes()).hexdigest()),
                 patch.object(sys, "stdin", io.StringIO(phrase)),
                 patch.object(sys, "stdout", output),
                 patch.object(sys, "argv", ["h17_check_phrase.py", "--json"]),
@@ -90,6 +92,69 @@ class PhraseCheckerTests(unittest.TestCase):
         self.assertEqual(rendered, '{"slot": "K08", "status": "PASS"}\n')
         self.assertNotIn(phrase, rendered)
         self.assertNotIn(component.hex().upper(), rendered)
+
+
+    def test_pinned_input_rejects_altered_bytes_before_phrase_read(self):
+        with tempfile.TemporaryDirectory() as temp:
+            route = Path(temp) / "route.json"
+            acceptance = Path(temp) / "acceptance.json"
+            route.write_text('{"K08":{"desk_nonce":"00"}}', encoding="utf-8")
+            acceptance.write_text('{"slot_sha256":{"K08":"00"}}', encoding="utf-8")
+            route_pin = hashlib.sha256(route.read_bytes()).hexdigest()
+            acceptance_pin = hashlib.sha256(acceptance.read_bytes()).hexdigest()
+            for path in (route, acceptance):
+                with self.subTest(path=path.name):
+                    original = path.read_bytes()
+                    # Even a semantically equivalent change must not count as original.
+                    path.write_bytes(original + b"\n")
+                    output = io.StringIO()
+                    with (
+                        patch.object(checker, "ROUTE", route),
+                        patch.object(checker, "ACCEPTANCE", acceptance),
+                        patch.object(checker, "ROUTE_SHA256", route_pin),
+                        patch.object(checker, "ACCEPTANCE_SHA256", acceptance_pin),
+                        patch.object(checker, "read_phrase") as read_phrase,
+                        patch.object(sys, "stdout", output),
+                        patch.object(sys, "argv", ["checker", "--json"]),
+                    ):
+                        self.assertEqual(checker.main(), 2)
+                        read_phrase.assert_not_called()
+                    self.assertEqual(json.loads(output.getvalue()), {"slot": "K08", "status": "ERROR"})
+                    path.write_bytes(original)
+
+    def test_pinned_parser_reads_one_snapshot(self):
+        raw = b'{"fixture": true}'
+        with patch.object(Path, "read_bytes", return_value=raw) as read:
+            self.assertEqual(checker.load_pinned_json(Path("fixture"), hashlib.sha256(raw).hexdigest()), {"fixture": True})
+            read.assert_called_once()
+
+    def test_terminal_echo_fallback_is_refused_before_input(self):
+        import getpass
+        with (
+            patch.object(sys.stdin, "isatty", return_value=True),
+            patch.object(checker.getpass, "getpass", side_effect=getpass.fallback_getpass),
+            patch.object(getpass, "_raw_input") as raw_input,
+            self.assertRaises(getpass.GetPassWarning),
+        ):
+            checker.read_phrase()
+        raw_input.assert_not_called()
+
+    def test_cli_fails_closed_on_unsafe_terminal_or_interrupted_read(self):
+        for exc in (checker.getpass.GetPassWarning(), EOFError(), KeyboardInterrupt()):
+            with self.subTest(error=type(exc).__name__):
+                output = io.StringIO()
+                with (
+                    patch.object(checker, "load_pinned_json", side_effect=[
+                        {"K08": {"desk_nonce": "00"}}, {"slot_sha256": {"K08": "00"}},
+                    ]),
+                    patch.object(checker, "read_phrase", side_effect=exc),
+                    patch.object(checker, "matches") as matches,
+                    patch.object(sys, "stdout", output),
+                    patch.object(sys, "argv", ["checker", "--json"]),
+                ):
+                    self.assertEqual(checker.main(), 2)
+                    matches.assert_not_called()
+                self.assertEqual(json.loads(output.getvalue()), {"slot": "K08", "status": "ERROR"})
 
 
 if __name__ == "__main__":

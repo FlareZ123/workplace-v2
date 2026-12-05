@@ -11,11 +11,32 @@ import hmac
 import json
 import re
 import sys
+import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTE = ROOT / "resources/evidence/recovery-routing.json"
 ACCEPTANCE = ROOT / "resources/acceptance.json"
+# Same original byte-level pins as the custodian's manual intake tool.
+ROUTE_SHA256 = "f8fcbca73d23bf1066edb88c088f89cd24cf22e7c78a4a412166254a4764d8a5"
+ACCEPTANCE_SHA256 = "681739241b757b471acca4c0fef9d9d97e9493883887736d5db3b92bfb0c137f"
+
+
+def load_pinned_json(path: Path, expected_sha256: str) -> dict:
+    """Hash and parse the same byte snapshot, rejecting altered inputs."""
+    raw = path.read_bytes()
+    if not hmac.compare_digest(hashlib.sha256(raw).hexdigest(), expected_sha256):
+        raise ValueError("original input changed")
+    return json.loads(raw.decode("utf-8"))
+
+
+def read_phrase() -> str:
+    """Refuse the getpass fallback before it can read with echo enabled."""
+    if not sys.stdin.isatty():
+        return sys.stdin.read()
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", getpass.GetPassWarning)
+        return getpass.getpass("Keeper phrase (input hidden): ")
 
 
 def normalize(text: str) -> str:
@@ -46,19 +67,16 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        routing = json.loads(ROUTE.read_text(encoding="utf-8"))
-        targets = json.loads(ACCEPTANCE.read_text(encoding="utf-8"))
+        routing = load_pinned_json(ROUTE, ROUTE_SHA256)
+        targets = load_pinned_json(ACCEPTANCE, ACCEPTANCE_SHA256)
         nonce = bytes.fromhex(routing["K08"]["desk_nonce"])
         target = targets["slot_sha256"]["K08"]
-        phrase = (
-            getpass.getpass("Keeper phrase (input hidden): ")
-            if sys.stdin.isatty()
-            else sys.stdin.read()
-        )
+        phrase = read_phrase()
         if not phrase.strip():
             raise ValueError("empty phrase")
         accepted = matches(phrase, nonce, target)
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+    except (OSError, ValueError, KeyError, TypeError, EOFError, KeyboardInterrupt,
+            getpass.GetPassWarning):
         status = "ERROR"
         code = 2
     else:
