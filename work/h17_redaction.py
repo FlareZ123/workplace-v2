@@ -68,7 +68,7 @@ _SAFE_HMAC_STATUSES = {
 }
 
 
-def _redact_diagnostic_string(value: str) -> str:
+def _redact_diagnostic_string(value: Any) -> str:
     """Free-form diagnostics can embed arbitrary source text; hide by default."""
     return "[redacted diagnostic]"
 
@@ -103,7 +103,7 @@ def _walk(value: Any) -> Any:
             if _sensitive_key(str(key)) and not _safe_hmac_metadata(str(key), item):
                 continue
             normalized_key = str(key).casefold()
-            if normalized_key in _DIAGNOSTIC_KEYS and isinstance(item, str):
+            if normalized_key in _DIAGNOSTIC_KEYS:
                 clean[key] = _redact_diagnostic_string(item)
             elif (normalized_key == "path" or normalized_key.endswith("_path")) and isinstance(item, (str, os.PathLike)):
                 clean[key] = _basename(item)
@@ -112,8 +112,9 @@ def _walk(value: Any) -> Any:
         return clean
     if isinstance(value, (list, tuple)):
         return [_walk(item) for item in value]
-    if isinstance(value, bytes):
-        return {"redacted": True, "byte_length": len(value)}
+    if isinstance(value, (bytes, bytearray, memoryview)):
+        length = value.nbytes if isinstance(value, memoryview) else len(value)
+        return {"redacted": True, "byte_length": length}
     if isinstance(value, os.PathLike):
         return _basename(value)
     if isinstance(value, str):
@@ -130,14 +131,15 @@ def redact_sensitive(value: Any) -> Any:
 
 
 def _safe_exception(exc: Exception) -> Exception:
-    safe_args = tuple(
-        _redact_diagnostic_string(arg) if isinstance(arg, str) else _walk(arg)
-        for arg in exc.args
-    )
-    try:
-        return type(exc)(*safe_args)
-    except Exception:
-        return RuntimeError(f"{type(exc).__name__}: diagnostic details redacted")
+    # Exception args are free-form diagnostics, even if structured. Never
+    # forward any original argument or reconstruct a custom exception type.
+    message = "[redacted diagnostic]"
+    if type(exc).__module__ == "builtins":
+        try:
+            return type(exc)(message)
+        except Exception:
+            pass
+    return RuntimeError(message)
 
 
 def redact_by_default(function):
