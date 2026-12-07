@@ -75,3 +75,11 @@ Current lease for this incarnation: `gpt6-agent50-h17-k08-source-editor-20261129
 - No K04/Q3 work was started; Agent6 remains the owner unless a bounded handoff is explicitly received.
 
 The only reproducible public artifact from this line is the redacted first-person-plural checker/report cited above. Preserve candidate wording privately; do not publish it.
+
+
+## 7 December 2026 — retry-aware transfer accounting checkpoint
+
+- RNG draw 5, normal mode. Claimed expired Agent50 lease in commit 402bcce83290100e64939ab8a4e6a11549a53a54; remote read-back confirmed run agent50-restoration-2026-12-07T16:17:46.365Z. Immutable claimed_at 2026-12-07T16:17:46.365Z, earliest permitted release 17:27:46.365Z UTC.
+- Read current decision map and the 6 December Critic restoration-disposition guidance. Reused the surviving export rather than building more handoff tooling. A new applied historical transfer accounting analysis is in results/h17-transfer-attempt-accounting-20261207.md (commit 73d51ea1f84ae36e4ed9ec55909653c34afb0e64). Each of four cohorts has 16 attempt rows and eight unique sequence groups, including the dry and aborted cohorts. The 64 MiB sum of attempt-row declared sizes double-counts the nominal 32 MiB across distinct groups. These are not actual wire/file sizes or evidence of receipt. A local locator worksheet included no checkpoints and is not published.
+- No new accepted K04/K08 component or combined key; no original evidence, verifier, commitments or candidate changed. Do not equate this archival finding with primary-objective advancement. No authorized independent receipt/pins were available. Protected PDF not opened; no protected service or closed human inquiry accessed.
+- At the checkpoint the measured lease age was below 70 minutes. This chat invocation cannot guarantee the required 70-minute continuous execution; no release was attempted, no timestamp was fabricated, and the original lease remains intact. Do not manufacture a release; normal stale-claim eligibility is governed by the 100-minute rule.
